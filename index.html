@@ -24,7 +24,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(-
 #splash .s1{letter-spacing:.5em;color:var(--muted);font-size:.95rem;animation:fade 1s both}
 #splash .s2{font-size:clamp(2.4rem,9vw,5rem);font-weight:800;animation:fade 1s .5s both;padding:0 16px}
 #splash .s3{position:absolute;bottom:40px;color:#a9a5bd;font-size:.85rem;animation:fade 1s 1.2s both}
-.line{width:min(320px,60vw);height:4px;border-radius:4px;background:var(--g);margin-top:18px;transform-origin:left;animation:grow 2.4s .4s both}
+.sline{width:min(320px,60vw);height:4px;border-radius:4px;background:var(--g);margin-top:18px;transform-origin:left;animation:grow 2.4s .4s both}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:50;height:84px;display:flex;justify-content:flex-end;align-items:center;padding:0 max(24px,calc((100vw - 1150px)/2));background:rgba(246,244,255,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,190,230,.5)}
@@ -48,16 +48,20 @@ section{max-width:1150px;margin:0 auto;padding:110px 24px 30px}
 .hero{display:flex;gap:56px;align-items:center;justify-content:center;flex-wrap:wrap}
 .avatar{width:340px;height:340px;border-radius:50%;padding:10px;background:conic-gradient(#4fd1e8,#ef5a63 32%,#9b5de5 62%,#6f86f0 82%,#4fd1e8);box-shadow:0 20px 60px rgba(120,150,240,.4);flex-shrink:0}
 .avatar .in{width:100%;height:100%;border-radius:50%;border:8px solid #fff;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.7);transform-origin:50% 40%;display:block}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.15);transform-origin:50% 100%;display:block}
 .intro{text-align:left}
 .hi{color:#4fd1e8;letter-spacing:.3em;font-weight:700;font-size:.9rem}
 .name{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;line-height:1.15;margin:4px 0 6px}
 .role{color:var(--muted);font-size:1.4rem;min-height:2em}
 .cursor{animation:blink 1s infinite;color:#8b6cf0}
-.btn{display:inline-block;margin:20px 14px 0 0;padding:16px 34px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:.25s}
+.btns{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 34px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:.25s;line-height:1.2}
 .btn.fill{background:var(--g);color:#fff;box-shadow:0 12px 28px rgba(124,108,240,.4)}
-.btn.line{border:2px solid #8b6cf0;color:var(--ink);background:rgba(255,255,255,.4)}
+.btn.out{border:2px solid #8b6cf0;color:var(--ink);background:rgba(255,255,255,.55)}
 .btn:hover{transform:translateY(-4px)}
+.btn.out:hover{background:#fff;box-shadow:0 12px 28px rgba(124,108,240,.25)}
+.btn svg{flex-shrink:0}
+.in-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:#8b6cf0;color:#fff;font-size:.8rem;font-weight:800;font-style:normal}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;width:100%;max-width:1150px;margin-top:90px}
@@ -75,7 +79,6 @@ section{max-width:1150px;margin:0 auto;padding:110px 24px 30px}
 .card p{color:var(--muted)}
 
 /* skills */
-.skill-group{margin-bottom:24px}
 .skill-group h3{margin-bottom:12px;font-size:1.2rem}
 .chips span{display:inline-block;background:rgba(255,255,255,.85);border:1px solid #e3d9fa;padding:10px 24px;border-radius:40px;margin:5px 10px 5px 0;font-weight:600;transition:.25s}
 .chips span:hover{background:var(--g);color:#fff;transform:translateY(-3px)}
@@ -89,8 +92,10 @@ a.link{display:inline-block;margin-top:14px;color:#7a55c7;font-weight:700;text-d
 a.link:hover{text-decoration:underline}
 
 /* contact */
-.contact{text-align:center;padding:44px 24px}
-.contact p{color:var(--muted);margin-bottom:6px}
+.contact{text-align:center;padding:56px 24px 60px}
+.contact h3{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;margin-bottom:10px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto}
+.contact .btns{justify-content:center;margin-top:30px}
 footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95rem}
 
 /* reveal */
@@ -99,7 +104,7 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:760px){.intro{text-align:center}.avatar{width:250px;height:250px}.role{font-size:1.1rem}nav{height:72px}.menu{top:80px}}
+@media(max-width:760px){.intro{text-align:center}.btns{justify-content:center}.avatar{width:270px;height:270px}.role{font-size:1.1rem}nav{height:72px}.menu{top:80px}}
 </style>
 </head>
 <body>
@@ -108,7 +113,7 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
 <div id="splash">
   <p class="s1">WELCOME TO</p>
   <h1 class="s2 gt">Tasin's Portfolio</h1>
-  <div class="line"></div>
+  <div class="sline"></div>
   <p class="s3">Tap to skip</p>
 </div>
 
@@ -130,8 +135,10 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
       <p class="hi">HI, I'M</p>
       <h1 class="name gt">Md Tasin</h1>
       <p class="role"><span id="typed"></span><span class="cursor">|</span></p>
-      <a class="btn fill" href="#projects">View Projects</a>
-      <a class="btn line" href="#contact">Contact Me</a>
+      <div class="btns">
+        <a class="btn fill" href="#projects">View Projects</a>
+        <a class="btn out" href="#contact">Contact Me</a>
+      </div>
     </div>
   </div>
   <div class="stats rv">
@@ -155,7 +162,7 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
     <div class="card bar">
       <span class="pill">Present</span>
       <h3>B.Sc. in Software Engineering</h3>
-      <p>Daffodil International University<br>Currently in 4th semester</p>
+      <p>Daffodil International University<br>Currently in 4th semester<br>CGPA: 3.50+</p>
     </div>
     <div class="card bar">
       <span class="pill">Higher Secondary Certificate (HSC)</span>
@@ -173,7 +180,7 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
 <section id="skills" class="rv">
   <h2 class="title">Skills</h2>
   <div class="card bar">
-    <div class="skill-group" style="margin:0">
+    <div class="skill-group">
       <h3>Programming</h3>
       <div class="chips"><span>C Programming</span><span>Python</span><span>Java</span></div>
     </div>
@@ -206,9 +213,18 @@ footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95
 <section id="contact" class="rv">
   <h2 class="title">Contact.</h2>
   <div class="card bar contact">
-    <p>Want to see my code or connect with me? Find me here:</p>
-    <a class="btn fill" href="https://github.com/mdtasin-swe">GitHub</a>
-    <a class="btn line" href="https://www.linkedin.com/in/md-tasin-6402413a6">LinkedIn</a>
+    <h3 class="gt">Let's connect</h3>
+    <p>Want to see my code or talk about a project? Find me on these platforms.</p>
+    <div class="btns">
+      <a class="btn fill" href="https://github.com/mdtasin-swe">
+        <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+      <a class="btn out" href="https://www.linkedin.com/in/md-tasin-6402413a6">
+        <i class="in-ico">in</i>
+        LinkedIn
+      </a>
+    </div>
   </div>
 </section>
 
