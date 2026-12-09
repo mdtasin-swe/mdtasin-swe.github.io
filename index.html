@@ -51,7 +51,7 @@ h2.title{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;margin-bottom:26px;d
 .hero{display:flex;gap:46px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:34px}
 .avatar{position:relative;width:230px;height:230px;border-radius:50%;padding:8px;background:var(--grad);box-shadow:0 18px 50px rgba(160,110,230,.38)}
 .avatar .in{width:100%;height:100%;border-radius:50%;border:7px solid #fff;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:800}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
 .intro{text-align:left}
 .hi{color:#5bc0de;letter-spacing:.3em;font-weight:700;font-size:.85rem}
 .name{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;line-height:1.15}
@@ -101,4 +101,178 @@ a.link:hover{text-decoration:underline}
 
 /* contact */
 .contact{text-align:center;padding:40px 20px}
-.contact p{color:var(--muted);max-width:520px;margin:0
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 10px}
+footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9rem}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.show{opacity:1;transform:none}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:640px){.intro{text-align:center}.avatar{width:190px;height:190px}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<div id="splash">
+  <p class="s1">WELCOME TO</p>
+  <h1 class="s2 gt">Tasin's Portfolio</h1>
+  <div class="line"></div>
+  <p class="s3">Tap to skip</p>
+</div>
+
+<nav>
+  <span class="logo gt">Md Tasin</span>
+  <button class="menu-btn" id="mbtn" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="menu" id="menu">
+  <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+  <a href="#projects">Projects</a><a href="#contact">Contact</a>
+</div>
+
+<section id="home">
+  <p class="welcome rv">WELCOME TO</p>
+  <h1 class="big gt rv">Tasin's Portfolio</h1>
+  <div class="hero rv">
+    <div class="avatar"><div class="in">
+      <img src="IMG_8658.jpg.jpeg" alt="Md Tasin" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span class="gt" style="display:none">MT</span>
+    </div></div>
+    <div class="intro">
+      <p class="hi">HI, I'M</p>
+      <h2 class="name gt">Md Tasin</h2>
+      <p class="role"><span id="typed"></span><span class="cursor">|</span></p>
+      <a class="btn fill" href="#projects">View Projects</a>
+      <a class="btn line" href="#contact">Contact Me</a>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div class="glass stat"><b class="count" data-to="1">0</b><small>Projects built</small></div>
+    <div class="glass stat"><b class="count" data-to="3">0</b><small>Programming languages</small></div>
+  </div>
+</section>
+
+<section id="about" class="rv">
+  <p class="sub">Know me</p>
+  <h2 class="title gt">About Me</h2>
+  <div class="glass">
+    <p>I am Md Tasin, a Software Engineering student at Daffodil International University, currently in my 4th semester. I enjoy building practical programs and learning new technologies.</p>
+    <br>
+    <p>I work with C, Python and Java. My first big project is a Complaint Management System in C, built on my own as part of my SE133 course.</p>
+  </div>
+</section>
+
+<section id="education" class="rv">
+  <p class="sub">My journey</p>
+  <h2 class="title gt">Education</h2>
+  <div class="timeline">
+    <div class="t-item glass">
+      <span class="t-date">Present</span>
+      <h3>B.Sc. in Software Engineering</h3>
+      <p>Daffodil International University<br>Currently in 4th semester</p>
+    </div>
+    <div class="t-item glass">
+      <span class="t-date">Higher Secondary Certificate (HSC)</span>
+      <h3>Babugonj Degree College</h3>
+      <p>GPA: 5.00 / 5.00</p>
+    </div>
+    <div class="t-item glass">
+      <span class="t-date">Secondary School Certificate (SSC)</span>
+      <h3>Babugonj Govt. Pilot High School</h3>
+      <p>GPA: 5.00 / 5.00</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="rv">
+  <p class="sub">What I use</p>
+  <h2 class="title gt">Skills</h2>
+  <div class="skill-group">
+    <h3>Programming</h3>
+    <div class="chips"><span>C Programming</span><span>Python</span><span>Java</span></div>
+  </div>
+</section>
+
+<section id="projects" class="rv">
+  <p class="sub">My work</p>
+  <h2 class="title gt">Projects</h2>
+  <div class="p-grid">
+    <div class="glass p-card">
+      <span class="badge">C Programming</span>
+      <h3>Complaint Management System</h3>
+      <p>A console-based system where users submit and track complaints, and admins review, prioritize and resolve them from a simple text menu.</p>
+      <ul class="feat-list">
+        <li>Submit and track complaints</li>
+        <li>Admin review, priority and resolution</li>
+        <li>All data saved to files, nothing is lost on exit</li>
+      </ul>
+      <div class="tags"><span>C</span><span>File Handling</span><span>Console App</span></div>
+      <br>
+      <a class="link" href="https://github.com/mdtasin-swe/complaint-management-system">View on GitHub →</a>
+    </div>
+    <div class="glass p-card">
+      <span class="badge">Coming Soon</span>
+      <h3>More projects on the way</h3>
+      <p>I am learning and building every day. New projects will be added here soon.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="rv">
+  <p class="sub">Get in touch</p>
+  <h2 class="title gt">Contact.</h2>
+  <div class="glass contact">
+    <p>Want to see my code or connect with me? Find me here:</p>
+    <a class="btn fill" href="https://github.com/mdtasin-swe">GitHub</a>
+    <a class="btn line" href="https://www.linkedin.com/in/md-tasin-6402413a6">LinkedIn</a>
+  </div>
+</section>
+
+<footer>© 2026 Md Tasin</footer>
+
+<script>
+// splash
+var splash=document.getElementById('splash');
+function closeSplash(){splash.classList.add('hide');startPage()}
+var started=false;
+function startPage(){
+  if(started)return;started=true;
+  document.querySelectorAll('#home .rv').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},200+i*250)});
+  setTimeout(runCounters,700);
+  type();
+}
+splash.onclick=closeSplash;
+setTimeout(closeSplash,3400);
+
+// menu
+var mbtn=document.getElementById('mbtn'),menu=document.getElementById('menu');
+mbtn.onclick=function(){menu.classList.toggle('open');mbtn.classList.toggle('open')};
+menu.onclick=function(){menu.classList.remove('open');mbtn.classList.remove('open')};
+
+// typing
+var words=['SWE Student at Daffodil International University','C, Python and Java','Learning something new every day'],w=0,c=0,del=false,el=document.getElementById('typed');
+function type(){
+  var word=words[w];
+  el.textContent=word.substring(0,c);
+  if(!del&&c<word.length){c++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1600)}
+  else if(c>0){c--;setTimeout(type,30)}
+  else{del=false;w=(w+1)%words.length;setTimeout(type,300)}
+}
+
+// counters
+function runCounters(){
+  document.querySelectorAll('.count').forEach(function(n){
+    var to=parseInt(n.dataset.to),cur=0;
+    var t=setInterval(function(){cur++;n.textContent=cur;if(cur>=to)clearInterval(t)},350);
+  });
+}
+
+// scroll reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.12});
+document.querySelectorAll('section.rv').forEach(function(s){if(s.id!=='home')io.observe(s)});
+</script>
+</body>
+</html>
