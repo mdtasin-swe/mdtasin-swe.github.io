@@ -6,111 +6,100 @@
 <title>Md Tasin | Portfolio</title>
 <meta name="description" content="Md Tasin, Software Engineering student at Daffodil International University. C, Python and Java projects.">
 <style>
-:root{--fg:#2d2a3e;--muted:#6b6880;--grad:linear-gradient(135deg,#8ec5fc 0%,#c58bf2 50%,#f78ca0 100%)}
+:root{--ink:#1d1a3a;--muted:#6b6785;--g:linear-gradient(90deg,#7c6cf0 0%,#4fd1e8 50%,#e5565f 100%);--g2:linear-gradient(90deg,#5bb8c9 0%,#e5565f 60%,#8b6cf0 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--fg);line-height:1.7;background:#fbf9ff;overflow-x:hidden}
-.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.7;background:#f6f4ff;overflow-x:hidden}
+.gt{background:var(--g2);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* background blobs */
-.blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.5;z-index:-1}
-.b1{width:460px;height:460px;background:#c9b6ff;top:-100px;left:-120px}
-.b2{width:420px;height:420px;background:#9fdcff;bottom:-100px;right:-100px}
-.b3{width:320px;height:320px;background:#ffb3c1;top:50%;left:38%}
+/* background */
+.blob{position:fixed;border-radius:50%;filter:blur(110px);z-index:-1}
+.b1{width:520px;height:520px;background:#c9b3f5;opacity:.7;top:-120px;left:-140px}
+.b2{width:520px;height:520px;background:#a5dcf5;opacity:.7;top:30%;right:-180px}
+.b3{width:560px;height:360px;background:#f7b4bd;opacity:.6;bottom:-140px;left:25%}
 
 /* splash */
-#splash{position:fixed;inset:0;z-index:100;background:#fbf9ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .8s,visibility .8s}
+#splash{position:fixed;inset:0;z-index:100;background:#f6f4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .8s,visibility .8s}
 #splash.hide{opacity:0;visibility:hidden}
 #splash .s1{letter-spacing:.5em;color:var(--muted);font-size:.95rem;animation:fade 1s both}
 #splash .s2{font-size:clamp(2.4rem,9vw,5rem);font-weight:800;animation:fade 1s .5s both;padding:0 16px}
 #splash .s3{position:absolute;bottom:40px;color:#a9a5bd;font-size:.85rem;animation:fade 1s 1.2s both}
-.line{width:min(320px,60vw);height:4px;border-radius:4px;background:var(--grad);margin-top:18px;transform-origin:left;animation:grow 2.4s .4s both}
+.line{width:min(320px,60vw);height:4px;border-radius:4px;background:var(--g);margin-top:18px;transform-origin:left;animation:grow 2.4s .4s both}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 26px;background:rgba(251,249,255,.6);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,190,230,.35)}
-.logo{font-weight:800;font-size:1.15rem}
-.menu-btn{width:46px;height:46px;border-radius:14px;border:1px solid #e6e0f5;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.menu-btn span{width:20px;height:2px;background:var(--fg);border-radius:2px;transition:.3s}
-.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:84px;display:flex;justify-content:flex-end;align-items:center;padding:0 max(24px,calc((100vw - 1150px)/2));background:rgba(246,244,255,.75);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,190,230,.5)}
+.menu-btn{width:58px;height:58px;border-radius:18px;border:1px solid #e6e0f5;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 14px rgba(120,90,200,.08)}
+.menu-btn span{width:26px;height:3px;background:var(--ink);border-radius:3px;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
 .menu-btn.open span:nth-child(2){opacity:0}
-.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.menu{position:fixed;top:72px;right:22px;z-index:49;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:18px;padding:10px;box-shadow:0 14px 40px rgba(120,90,200,.22);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
+.menu-btn.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.menu{position:fixed;top:92px;right:max(24px,calc((100vw - 1150px)/2));z-index:49;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-radius:20px;padding:10px;box-shadow:0 16px 44px rgba(120,90,200,.25);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s}
 .menu.open{opacity:1;visibility:visible;transform:none}
-.menu a{padding:11px 26px;color:var(--fg);text-decoration:none;border-radius:10px;font-weight:600}
+.menu a{padding:12px 30px;color:var(--ink);text-decoration:none;border-radius:12px;font-weight:600}
 .menu a:hover{background:#f1ebff;color:#7a55c7}
 
-/* sections */
-section{max-width:980px;margin:0 auto;padding:100px 22px 30px}
-h2.title{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;margin-bottom:26px;display:inline-block}
-.sub{color:#5bc0de;letter-spacing:.3em;font-size:.8rem;font-weight:700;text-transform:uppercase}
+/* layout */
+section{max-width:1150px;margin:0 auto;padding:110px 24px 30px}
+.title{font-size:clamp(2rem,5vw,2.7rem);font-weight:800;color:var(--ink);position:relative;display:inline-block;margin-bottom:34px;line-height:1.2}
+.title:after{content:"";position:absolute;left:0;bottom:-12px;width:105px;height:5px;border-radius:5px;background:var(--g)}
 
 /* hero */
-#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:110px}
-.welcome{letter-spacing:.5em;color:var(--muted);font-size:.9rem}
-.big{font-size:clamp(2.4rem,8vw,4.6rem);font-weight:800;line-height:1.15;margin:6px 0 16px}
-.hero{display:flex;gap:46px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.avatar{position:relative;width:230px;height:230px;border-radius:50%;padding:8px;background:var(--grad);box-shadow:0 18px 50px rgba(160,110,230,.38)}
-.avatar .in{width:100%;height:100%;border-radius:50%;border:7px solid #fff;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:800}
-.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+#home{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:120px}
+.hero{display:flex;gap:56px;align-items:center;justify-content:center;flex-wrap:wrap}
+.avatar{width:340px;height:340px;border-radius:50%;padding:10px;background:conic-gradient(#4fd1e8,#ef5a63 32%,#9b5de5 62%,#6f86f0 82%,#4fd1e8);box-shadow:0 20px 60px rgba(120,150,240,.4);flex-shrink:0}
+.avatar .in{width:100%;height:100%;border-radius:50%;border:8px solid #fff;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:5rem;font-weight:800}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.7);transform-origin:50% 40%;display:block}
 .intro{text-align:left}
-.hi{color:#5bc0de;letter-spacing:.3em;font-weight:700;font-size:.85rem}
-.name{font-size:clamp(2.2rem,7vw,4rem);font-weight:800;line-height:1.15}
-.role{color:var(--muted);font-size:1.15rem;min-height:1.8em}
-.cursor{animation:blink 1s infinite;color:#c58bf2}
-.btn{display:inline-block;margin:18px 12px 0 0;padding:13px 28px;border-radius:40px;text-decoration:none;font-weight:700;transition:.25s}
-.btn.fill{background:var(--grad);color:#fff;box-shadow:0 10px 24px rgba(160,110,230,.38)}
-.btn.line{border:2px solid #b79cf0;color:#7a55c7;background:rgba(255,255,255,.4)}
+.hi{color:#4fd1e8;letter-spacing:.3em;font-weight:700;font-size:.9rem}
+.name{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:800;line-height:1.15;margin:4px 0 6px}
+.role{color:var(--muted);font-size:1.4rem;min-height:2em}
+.cursor{animation:blink 1s infinite;color:#8b6cf0}
+.btn{display:inline-block;margin:20px 14px 0 0;padding:16px 34px;border-radius:50px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:.25s}
+.btn.fill{background:var(--g);color:#fff;box-shadow:0 12px 28px rgba(124,108,240,.4)}
+.btn.line{border:2px solid #8b6cf0;color:var(--ink);background:rgba(255,255,255,.4)}
 .btn:hover{transform:translateY(-4px)}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:980px;margin:50px auto 0;width:100%}
-.stat{text-align:center;padding:28px 18px}
-.stat b{display:block;font-size:2.8rem;color:#5bc0de}
-.stat small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;width:100%;max-width:1150px;margin-top:90px}
+.stat{text-align:center;padding:34px 18px}
+.stat b{display:block;font-size:3rem;color:#4fd1e8;line-height:1.2}
+.stat small{color:var(--muted);font-size:1rem}
 
-/* glass */
-.glass{background:rgba(255,255,255,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.85);border-radius:22px;padding:24px;box-shadow:0 10px 34px rgba(140,110,200,.13);transition:.3s}
-.glass:hover{transform:translateY(-5px);box-shadow:0 16px 42px rgba(140,110,200,.22)}
-
-/* timeline */
-.timeline{position:relative;padding-left:34px}
-.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--grad)}
-.t-item{position:relative;margin-bottom:22px}
-.t-item:before{content:"";position:absolute;left:-34px;top:26px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid #c58bf2}
-.t-date{color:#7a55c7;font-weight:700;font-size:.85rem;letter-spacing:.05em}
-.t-item h3{font-size:1.15rem;margin:2px 0}
-.t-item p{color:var(--muted)}
+/* cards */
+.card{position:relative;background:rgba(255,255,255,.75);backdrop-filter:blur(12px);border:1px solid rgba(220,212,240,.9);border-radius:28px;padding:34px 30px;box-shadow:0 12px 40px rgba(140,110,200,.12);overflow:hidden;transition:.3s}
+.card.bar:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--g)}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(140,110,200,.22)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+.pill{display:inline-block;background:linear-gradient(90deg,#8b6cf0,#4fd1e8 55%,#e5565f);color:#fff;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:9px 18px;border-radius:30px;margin-bottom:18px}
+.card h3{font-size:1.4rem;line-height:1.5;margin-bottom:8px}
+.card p{color:var(--muted)}
 
 /* skills */
-.skill-group{margin-bottom:22px}
-.skill-group h3{margin-bottom:10px;font-size:1.1rem}
-.chips span{display:inline-block;background:rgba(255,255,255,.75);border:1px solid #e3d9fa;padding:9px 22px;border-radius:40px;margin:5px 8px 5px 0;font-weight:600;transition:.25s}
-.chips span:hover{background:var(--grad);color:#fff;transform:translateY(-3px)}
+.skill-group{margin-bottom:24px}
+.skill-group h3{margin-bottom:12px;font-size:1.2rem}
+.chips span{display:inline-block;background:rgba(255,255,255,.85);border:1px solid #e3d9fa;padding:10px 24px;border-radius:40px;margin:5px 10px 5px 0;font-weight:600;transition:.25s}
+.chips span:hover{background:var(--g);color:#fff;transform:translateY(-3px)}
 
 /* projects */
-.badge{display:inline-block;padding:4px 14px;border-radius:30px;font-size:.78rem;font-weight:700;color:#fff;background:var(--grad);margin-bottom:10px}
-.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
-.p-card h3{font-size:1.25rem;margin-bottom:8px}
-.p-card p{color:var(--muted);margin-bottom:14px}
-.feat-list{list-style:none;margin-bottom:16px}
-.feat-list li{padding-left:22px;position:relative;color:var(--muted)}
-.feat-list li:before{content:"✦";position:absolute;left:0;color:#c58bf2}
-.tags span{display:inline-block;background:#f1ebff;color:#7a55c7;padding:4px 14px;border-radius:30px;font-size:.8rem;font-weight:600;margin:3px 6px 3px 0}
-a.link{color:#7a55c7;font-weight:700;text-decoration:none}
+.feat-list{list-style:none;margin:12px 0 16px}
+.feat-list li{padding-left:24px;position:relative;color:var(--muted)}
+.feat-list li:before{content:"✦";position:absolute;left:0;color:#8b6cf0}
+.tags span{display:inline-block;background:#f1ebff;color:#7a55c7;padding:4px 14px;border-radius:30px;font-size:.82rem;font-weight:700;margin:3px 6px 3px 0}
+a.link{display:inline-block;margin-top:14px;color:#7a55c7;font-weight:700;text-decoration:none}
 a.link:hover{text-decoration:underline}
 
 /* contact */
-.contact{text-align:center;padding:40px 20px}
-.contact p{color:var(--muted);max-width:520px;margin:0 auto 10px}
-footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9rem}
+.contact{text-align:center;padding:44px 24px}
+.contact p{color:var(--muted);margin-bottom:6px}
+footer{text-align:center;color:var(--muted);padding:50px 20px 60px;font-size:.95rem}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
 .rv.show{opacity:1;transform:none}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:640px){.intro{text-align:center}.avatar{width:190px;height:190px}}
+@media(max-width:760px){.intro{text-align:center}.avatar{width:250px;height:250px}.role{font-size:1.1rem}nav{height:72px}.menu{top:80px}}
 </style>
 </head>
 <body>
@@ -124,7 +113,6 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 </div>
 
 <nav>
-  <span class="logo gt">Md Tasin</span>
   <button class="menu-btn" id="mbtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 <div class="menu" id="menu">
@@ -133,8 +121,6 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 </div>
 
 <section id="home">
-  <p class="welcome rv">WELCOME TO</p>
-  <h1 class="big gt rv">Tasin's Portfolio</h1>
   <div class="hero rv">
     <div class="avatar"><div class="in">
       <img src="IMG_8658.jpg.jpeg" alt="Md Tasin" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
@@ -142,22 +128,21 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
     </div></div>
     <div class="intro">
       <p class="hi">HI, I'M</p>
-      <h2 class="name gt">Md Tasin</h2>
+      <h1 class="name gt">Md Tasin</h1>
       <p class="role"><span id="typed"></span><span class="cursor">|</span></p>
       <a class="btn fill" href="#projects">View Projects</a>
       <a class="btn line" href="#contact">Contact Me</a>
     </div>
   </div>
   <div class="stats rv">
-    <div class="glass stat"><b class="count" data-to="1">0</b><small>Projects built</small></div>
-    <div class="glass stat"><b class="count" data-to="3">0</b><small>Programming languages</small></div>
+    <div class="card stat"><b class="count" data-to="1">0</b><small>Projects built</small></div>
+    <div class="card stat"><b class="count" data-to="3">0</b><small>Programming languages</small></div>
   </div>
 </section>
 
 <section id="about" class="rv">
-  <p class="sub">Know me</p>
-  <h2 class="title gt">About Me</h2>
-  <div class="glass">
+  <h2 class="title">About Me</h2>
+  <div class="card bar">
     <p>I am Md Tasin, a Software Engineering student at Daffodil International University, currently in my 4th semester. I enjoy building practical programs and learning new technologies.</p>
     <br>
     <p>I work with C, Python and Java. My first big project is a Complaint Management System in C, built on my own as part of my SE133 course.</p>
@@ -165,21 +150,20 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 </section>
 
 <section id="education" class="rv">
-  <p class="sub">My journey</p>
-  <h2 class="title gt">Education</h2>
-  <div class="timeline">
-    <div class="t-item glass">
-      <span class="t-date">Present</span>
+  <h2 class="title">Education</h2>
+  <div class="grid3">
+    <div class="card bar">
+      <span class="pill">Present</span>
       <h3>B.Sc. in Software Engineering</h3>
       <p>Daffodil International University<br>Currently in 4th semester</p>
     </div>
-    <div class="t-item glass">
-      <span class="t-date">Higher Secondary Certificate (HSC)</span>
+    <div class="card bar">
+      <span class="pill">Higher Secondary Certificate (HSC)</span>
       <h3>Babugonj Degree College</h3>
       <p>GPA: 5.00 / 5.00</p>
     </div>
-    <div class="t-item glass">
-      <span class="t-date">Secondary School Certificate (SSC)</span>
+    <div class="card bar">
+      <span class="pill">Secondary School Certificate (SSC)</span>
       <h3>Babugonj Govt. Pilot High School</h3>
       <p>GPA: 5.00 / 5.00</p>
     </div>
@@ -187,20 +171,20 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 </section>
 
 <section id="skills" class="rv">
-  <p class="sub">What I use</p>
-  <h2 class="title gt">Skills</h2>
-  <div class="skill-group">
-    <h3>Programming</h3>
-    <div class="chips"><span>C Programming</span><span>Python</span><span>Java</span></div>
+  <h2 class="title">Skills</h2>
+  <div class="card bar">
+    <div class="skill-group" style="margin:0">
+      <h3>Programming</h3>
+      <div class="chips"><span>C Programming</span><span>Python</span><span>Java</span></div>
+    </div>
   </div>
 </section>
 
 <section id="projects" class="rv">
-  <p class="sub">My work</p>
-  <h2 class="title gt">Projects</h2>
-  <div class="p-grid">
-    <div class="glass p-card">
-      <span class="badge">C Programming</span>
+  <h2 class="title">Projects</h2>
+  <div class="grid3">
+    <div class="card bar" style="grid-column:span 2;min-width:0">
+      <span class="pill">C Programming</span>
       <h3>Complaint Management System</h3>
       <p>A console-based system where users submit and track complaints, and admins review, prioritize and resolve them from a simple text menu.</p>
       <ul class="feat-list">
@@ -209,11 +193,10 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
         <li>All data saved to files, nothing is lost on exit</li>
       </ul>
       <div class="tags"><span>C</span><span>File Handling</span><span>Console App</span></div>
-      <br>
       <a class="link" href="https://github.com/mdtasin-swe/complaint-management-system">View on GitHub →</a>
     </div>
-    <div class="glass p-card">
-      <span class="badge">Coming Soon</span>
+    <div class="card bar">
+      <span class="pill">Coming Soon</span>
       <h3>More projects on the way</h3>
       <p>I am learning and building every day. New projects will be added here soon.</p>
     </div>
@@ -221,9 +204,8 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 </section>
 
 <section id="contact" class="rv">
-  <p class="sub">Get in touch</p>
-  <h2 class="title gt">Contact.</h2>
-  <div class="glass contact">
+  <h2 class="title">Contact.</h2>
+  <div class="card bar contact">
     <p>Want to see my code or connect with me? Find me here:</p>
     <a class="btn fill" href="https://github.com/mdtasin-swe">GitHub</a>
     <a class="btn line" href="https://www.linkedin.com/in/md-tasin-6402413a6">LinkedIn</a>
@@ -233,25 +215,22 @@ footer{text-align:center;color:var(--muted);padding:40px 20px 50px;font-size:.9r
 <footer>© 2026 Md Tasin</footer>
 
 <script>
-// splash
 var splash=document.getElementById('splash');
-function closeSplash(){splash.classList.add('hide');startPage()}
 var started=false;
+function closeSplash(){splash.classList.add('hide');startPage()}
 function startPage(){
   if(started)return;started=true;
-  document.querySelectorAll('#home .rv').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},200+i*250)});
-  setTimeout(runCounters,700);
+  document.querySelectorAll('#home .rv').forEach(function(e,i){setTimeout(function(){e.classList.add('show')},200+i*300)});
+  setTimeout(runCounters,900);
   type();
 }
 splash.onclick=closeSplash;
 setTimeout(closeSplash,3400);
 
-// menu
 var mbtn=document.getElementById('mbtn'),menu=document.getElementById('menu');
 mbtn.onclick=function(){menu.classList.toggle('open');mbtn.classList.toggle('open')};
 menu.onclick=function(){menu.classList.remove('open');mbtn.classList.remove('open')};
 
-// typing
 var words=['SWE Student at Daffodil International University','C, Python and Java','Learning something new every day'],w=0,c=0,del=false,el=document.getElementById('typed');
 function type(){
   var word=words[w];
@@ -262,7 +241,6 @@ function type(){
   else{del=false;w=(w+1)%words.length;setTimeout(type,300)}
 }
 
-// counters
 function runCounters(){
   document.querySelectorAll('.count').forEach(function(n){
     var to=parseInt(n.dataset.to),cur=0;
@@ -270,9 +248,8 @@ function runCounters(){
   });
 }
 
-// scroll reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.12});
-document.querySelectorAll('section.rv').forEach(function(s){if(s.id!=='home')io.observe(s)});
+document.querySelectorAll('section.rv').forEach(function(s){io.observe(s)});
 </script>
 </body>
 </html>
