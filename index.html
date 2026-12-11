@@ -136,17 +136,17 @@ footer a:hover{text-decoration:underline}
 .top.show{opacity:1;visibility:visible}
 .top:hover{transform:translateY(-4px)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
-.rv.show{opacity:1;transform:none}
+/* hero intro animation only (all other sections are always visible) */
+#home .rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+#home .rv.show{opacity:1;transform:none}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes blink{50%{opacity:0}}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media(max-width:760px){.intro{text-align:center}.btns{justify-content:center}.avatar{width:270px;height:270px}.role{font-size:1.1rem}nav{height:72px}.menu{top:80px}.feat-grid{grid-template-columns:1fr}.logo span{display:none}footer{justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#home .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}#splash{display:none}</style></noscript>
+<noscript><style>#home .rv{opacity:1!important;transform:none!important}#splash{display:none}</style></noscript>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -191,7 +191,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section id="about" class="rv">
+<section id="about">
   <h2 class="title">About Me</h2>
   <div class="card bar">
     <p>I am Md Tasin, a Software Engineering student at Daffodil International University, currently in my 4th semester. I enjoy building practical programs and learning new technologies.</p>
@@ -202,7 +202,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section id="education" class="rv">
+<section id="education">
   <h2 class="title">Education</h2>
   <div class="grid3">
     <div class="card bar">
@@ -223,7 +223,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section id="skills" class="rv">
+<section id="skills">
   <h2 class="title">Skills</h2>
   <div class="skill-group">
     <h3>Programming &amp; Development</h3>
@@ -247,7 +247,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section id="projects" class="rv">
+<section id="projects">
   <h2 class="title">Projects</h2>
   <div class="card bar">
     <span class="pill">C Programming</span>
@@ -294,7 +294,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section id="contact" class="rv">
+<section id="contact">
   <h2 class="title">Contact.</h2>
   <div class="card bar contact">
     <h3 class="gt">Let's connect</h3>
@@ -337,6 +337,11 @@ else{
   splash.onclick=closeSplash;
   setTimeout(closeSplash,3400);
 }
+/* safety: whatever happens, show the top part after 5 seconds */
+setTimeout(function(){
+  splash.classList.add('hide');
+  document.querySelectorAll('#home .rv').forEach(function(e){e.classList.add('show')});
+},5000);
 
 var mbtn=document.getElementById('mbtn'),menu=document.getElementById('menu');
 mbtn.onclick=function(){menu.classList.toggle('open');mbtn.classList.toggle('open')};
@@ -358,21 +363,6 @@ function runCounters(){
     var t=setInterval(function(){cur++;n.textContent=cur;if(cur>=to)clearInterval(t)},350);
   });
 }
-
-/* reliable scroll reveal: shows every section that is at or above the bottom of the screen */
-function revealAll(){
-  var vh=window.innerHeight;
-  document.querySelectorAll('.rv:not(.show)').forEach(function(el){
-    if(el.closest('#home'))return;
-    if(el.getBoundingClientRect().top<vh-40)el.classList.add('show');
-  });
-}
-window.addEventListener('scroll',revealAll,{passive:true});
-window.addEventListener('resize',revealAll);
-window.addEventListener('load',revealAll);
-window.addEventListener('hashchange',revealAll);
-setInterval(revealAll,400);
-revealAll();
 
 var links=document.querySelectorAll('.menu a');
 if('IntersectionObserver' in window){
