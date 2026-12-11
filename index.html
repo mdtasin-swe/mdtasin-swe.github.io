@@ -137,7 +137,7 @@ footer a:hover{text-decoration:underline}
 .top:hover{transform:translateY(-4px)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
 .rv.show{opacity:1;transform:none}
 @keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -146,6 +146,7 @@ footer a:hover{text-decoration:underline}
 @media(max-width:760px){.intro{text-align:center}.btns{justify-content:center}.avatar{width:270px;height:270px}.role{font-size:1.1rem}nav{height:72px}.menu{top:80px}.feat-grid{grid-template-columns:1fr}.logo span{display:none}footer{justify-content:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
+<noscript><style>.rv{opacity:1!important;transform:none!important}#splash{display:none}</style></noscript>
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -358,14 +359,28 @@ function runCounters(){
   });
 }
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.08});
-document.querySelectorAll('section.rv').forEach(function(s){io.observe(s)});
+/* reliable scroll reveal: shows every section that is at or above the bottom of the screen */
+function revealAll(){
+  var vh=window.innerHeight;
+  document.querySelectorAll('.rv:not(.show)').forEach(function(el){
+    if(el.closest('#home'))return;
+    if(el.getBoundingClientRect().top<vh-40)el.classList.add('show');
+  });
+}
+window.addEventListener('scroll',revealAll,{passive:true});
+window.addEventListener('resize',revealAll);
+window.addEventListener('load',revealAll);
+window.addEventListener('hashchange',revealAll);
+setInterval(revealAll,400);
+revealAll();
 
 var links=document.querySelectorAll('.menu a');
-var spy=new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)})}
-})},{rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(function(s){spy.observe(s)});
+if('IntersectionObserver' in window){
+  var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)})}
+  })},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){spy.observe(s)});
+}
 
 var bar=document.getElementById('progress'),topBtn=document.getElementById('top');
 window.addEventListener('scroll',function(){
