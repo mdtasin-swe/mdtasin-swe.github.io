@@ -27,7 +27,6 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .wrap{max-width:1210px;margin:0 auto;padding:0 28px}
 .label{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
 .label:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
@@ -66,7 +65,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(235,230,219,.
 .btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:10px 10px 10px 30px;border-radius:40px;border:none;cursor:pointer;font-size:1rem;font-family:inherit;transition:.25s}
 .btn i{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
-.tlink{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.tlink{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;display:inline-flex;align-items:center;gap:8px}
 .tlink:hover{color:var(--accent);border-color:var(--accent)}
 .arch{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:4/5;border-radius:999px 999px 34px 34px;background:#fff;overflow:hidden;box-shadow:0 30px 60px rgba(60,50,30,.22);animation:rise .9s .2s both}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
@@ -128,6 +127,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(235,230,219,.
 .pills span:hover{background:var(--ink);color:#fff;transform:translateY(-6px) rotate(-3deg) scale(1.06)}
 .pills span:nth-child(even):hover{transform:translateY(-6px) rotate(3deg) scale(1.06)}
 
+/* cv */
+.cv-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.cv-grid p.txt{font-size:1.2rem;color:#4a473f;margin:26px 0 28px;max-width:440px}
+.cv-list{list-style:none;display:grid;gap:14px;margin-bottom:36px}
+.cv-list li{display:flex;align-items:center;gap:14px;font-size:1.1rem;color:#3a3832}
+.cv-list svg{flex-shrink:0;width:26px;height:26px;padding:5px;border-radius:50%;background:var(--ink);stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.paper{background:#fff;border-radius:6px;box-shadow:0 30px 60px rgba(60,50,30,.25);overflow:hidden;aspect-ratio:210/297;max-height:760px;justify-self:center;width:100%;max-width:540px}
+.paper iframe{width:100%;height:100%;border:0;display:block}
+.paper .alt{display:none;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:30px;text-align:center;color:#4a473f}
+.paper .alt b{font-size:4rem;color:var(--accent);letter-spacing:-.05em}
+
 /* story */
 #story{background:radial-gradient(900px 500px at 15% 40%,#2d3f2c 0%,transparent 60%),#101211;color:#f3f0e8}
 #story .label{color:#cfcabd}
@@ -152,7 +162,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(235,230,219,.
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .contact-grid p.txt{font-size:1.15rem;color:#4a473f;margin:22px 0 28px;max-width:430px}
-.social{display:flex;gap:14px;margin-top:30px}
+.social{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
 .social a{width:70px;height:70px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.25s}
 .social a:hover{background:var(--ink);color:#fff;transform:translateY(-4px)}
 .social svg{width:28px;height:28px;fill:currentColor}
@@ -161,7 +171,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(235,230,219,.
 .cbox p{color:#4a473f;margin-bottom:26px}
 .clink{display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:14px;font-weight:600;transition:.25s}
 .clink:hover{background:var(--ink);color:#fff;transform:translateX(6px)}
-.clink span{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:400;opacity:.7}
+.clink span{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:400;opacity:.7;word-break:break-all;text-align:right}
 footer{border-top:1px solid var(--line);padding:34px 0 46px;color:#4a473f;font-size:.92rem}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
@@ -171,13 +181,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .links a{display:block;padding:14px 16px;border:none}
   .burger{display:flex}
   .time{display:none}
-  .hero,.about-grid,.story-grid,.contact-grid{grid-template-columns:1fr}
+  .hero,.about-grid,.story-grid,.contact-grid,.cv-grid{grid-template-columns:1fr}
   .doors{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}
   .row{grid-template-columns:1fr;gap:10px}
   .stats{grid-template-columns:1fr}
   .pend{right:18px;height:110px}
   .fgrid{grid-template-columns:1fr}
   .tag{left:6px}
+  .paper iframe{display:none}
+  .paper .alt{display:flex}
+  .paper{aspect-ratio:auto;min-height:260px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -192,6 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#cv">CV</a></li>
       <li><a href="#story">My story</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -215,6 +229,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <div class="cta">
           <a class="btn" href="#contact">Let's talk <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></i></a>
           <a class="tlink" href="#projects">See my work</a>
+          <a class="tlink" href="Md-Tasin-CV.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M5 21h14"/></svg>Download CV
+          </a>
         </div>
       </div>
       <div class="archwrap">
@@ -307,13 +324,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="cv">
+  <div class="wrap">
+    <div class="cv-grid">
+      <div>
+        <p class="label">Resume</p>
+        <h2 class="big">My CV,<br><em>one page.</em></h2>
+        <p class="txt">Take a quick look at my education, projects and skills. Open the full PDF or download a copy.</p>
+        <ul class="cv-list">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>B.Sc. in Software Engineering, CGPA 3.50+</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Project: Complaint Management System</li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Python, C, Java, MySQL and web development</li>
+        </ul>
+        <div class="cta" style="margin-top:0;animation:none">
+          <a class="btn" href="Md-Tasin-CV.pdf" target="_blank" rel="noopener">View full CV <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></i></a>
+          <a class="tlink" href="Md-Tasin-CV.pdf" download>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M5 21h14"/></svg>Download PDF
+          </a>
+        </div>
+      </div>
+      <div class="paper">
+        <iframe src="Md-Tasin-CV.pdf#toolbar=0&navpanes=0&view=FitH" title="Md Tasin CV"></iframe>
+        <div class="alt"><b>PDF</b><p>Tap "View full CV" to open my one-page CV.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="story">
   <div class="wrap">
     <p class="label">My story</p>
     <div class="story-grid">
       <div>
         <h3 class="sm">How I got here.</h3>
-        <div class="year" id="year">NOW</div>
+        <div class="year" id="year">2026</div>
         <div class="period" id="period">Present</div>
         <div class="prog"><span id="pnum">01 / 03</span><div class="bar"><i id="pbar" style="width:33%"></i></div></div>
       </div>
@@ -332,15 +376,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <div>
         <p class="label">Get in touch</p>
         <h2 class="big">Contact.</h2>
-        <p class="txt">Have an idea, a question or just want to say hi? Find me on these platforms and I'll get back to you.</p>
+        <p class="txt">Have an idea, a question or just want to say hi? Send me an email or find me on these platforms and I'll get back to you.</p>
+        <a class="btn" href="Md-Tasin-CV.pdf" download>Download CV <i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M5 21h14"/></svg></i></a>
         <div class="social">
+          <a href="mailto:mdtasin1028@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5v2.2z"/></svg></a>
           <a href="https://github.com/mdtasin-swe" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
           <a href="https://www.linkedin.com/in/md-tasin-6402413a6" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
         </div>
       </div>
       <div class="cbox">
         <h3>Let's connect</h3>
-        <p>Want to see my code or talk about a project? Pick a platform.</p>
+        <p>Want to see my code or talk about a project? Pick a way to reach me.</p>
+        <a class="clink" href="mailto:mdtasin1028@gmail.com">Email <span>mdtasin1028@gmail.com →</span></a>
         <a class="clink" href="https://github.com/mdtasin-swe" target="_blank" rel="noopener">GitHub <span>@mdtasin-swe →</span></a>
         <a class="clink" href="https://www.linkedin.com/in/md-tasin-6402413a6" target="_blank" rel="noopener">LinkedIn <span>Md Tasin →</span></a>
       </div>
@@ -390,7 +437,7 @@ burger.onclick=function(){links.classList.toggle('open')};
 links.onclick=function(){links.classList.remove('open')};
 
 /* active link on scroll */
-var secs=['home','about','projects','skills','story','contact'];
+var secs=['home','about','projects','skills','cv','story','contact'];
 var anchors=document.querySelectorAll('.links a');
 function spy(){
   var y=window.scrollY+140,cur='home';
@@ -400,7 +447,7 @@ function spy(){
 window.addEventListener('scroll',spy,{passive:true});spy();
 
 /* story timeline */
-var big=['NOW','HSC','SSC'],per=['Present','Higher Secondary','Secondary'],si=0,timer;
+var big=['2026','HSC','SSC'],per=['Present','Higher Secondary','Secondary'],si=0,timer;
 var year=document.getElementById('year'),period=document.getElementById('period'),pnum=document.getElementById('pnum'),pbar=document.getElementById('pbar');
 var tis=document.querySelectorAll('.ti');
 function setStory(i){
