@@ -88,6 +88,7 @@ body.dark nav{background:rgba(15,16,16,.86)}
 .btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--inv);text-decoration:none;font-family:inherit;font-weight:600;font-size:1rem;padding:10px 10px 10px 30px;border-radius:40px;border:0;cursor:pointer;transition:.25s}
 .btn i{width:44px;height:44px;border-radius:50%;background:var(--inv);color:var(--ink);display:flex;align-items:center;justify-content:center}
 .btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.25)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
 .tl{font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;display:inline-flex;align-items:center;gap:8px}
 .tl:hover{color:var(--ac);border-color:var(--ac)}
 .aw{position:relative;justify-self:center;width:min(100%,498px)}
@@ -190,6 +191,7 @@ body.dark nav{background:rgba(15,16,16,.86)}
 .fm textarea{min-height:150px;border-radius:24px}
 .fm .btn{margin-top:4px}
 .fm small{display:block;margin-top:14px;color:var(--mut)}
+.fm small a{color:var(--ac);font-weight:600}
 footer{border-top:1px solid var(--ln);padding:34px 0 46px;color:var(--mut);font-size:.92rem}
 footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:980px){
@@ -401,7 +403,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <label for="fe">Your email</label><input id="fe" name="e" type="email" placeholder="What's your email address?" required>
 <label for="fmsg">Your message</label><textarea id="fmsg" name="m" placeholder="What you want to say?" required></textarea>
 <button class="btn" type="submit">Send <i><svg class="ic"><use href="#arrow"/></svg></i></button>
-<small id="fs">Sending opens your email app with the message ready to send.</small>
+<small id="fs">Your message goes straight to my inbox.</small>
 </form>
 </div></div></section>
 
@@ -456,10 +458,19 @@ function story(i){si=i;var y=$('#yr');y.classList.add('out');setTimeout(function
 function auto(){clearInterval(tm);tm=setInterval(function(){story((si+1)%3)},4200)}
 ti.forEach(function(t,k){t.addEventListener('click',function(){story(k);auto()})});auto();
 
-/* contact form (opens the email app) */
-$('#fm').addEventListener('submit',function(e){e.preventDefault();var f=e.target,n=f.n.value.trim(),m=f.m.value.trim(),em=f.e.value.trim();
-location.href='mailto:mdtasin1028@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(m+'\n\n'+n+'\n'+em);
-$('#fs').textContent='Opening your email app. If nothing opens, write to mdtasin1028@gmail.com.'});
+/* contact form: sends the message straight to Gmail through FormSubmit */
+$('#fm').addEventListener('submit',function(e){
+e.preventDefault();
+var f=e.target,btn=$('button',f),st=$('#fs'),n=f.n.value.trim(),em=f.e.value.trim(),m=f.m.value.trim();
+btn.disabled=true;st.textContent='Sending...';
+var ctrl=window.AbortController?new AbortController():null;
+var tm2=setTimeout(function(){if(ctrl)ctrl.abort()},15000);
+fetch('https://formsubmit.co/ajax/mdtasin1028@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:n,email:em,message:m,_subject:'Portfolio message from '+n,_template:'table',_captcha:'false'}),signal:ctrl?ctrl.signal:undefined})
+.then(function(r){return r.json()})
+.then(function(d){clearTimeout(tm2);if(d&&(d.success===true||d.success==='true')){f.reset();st.textContent='Thank you! Your message was sent. I will reply soon.'}else{throw new Error('not sent')}})
+.catch(function(){st.innerHTML='Could not send right now. <a href="mailto:mdtasin1028@gmail.com">Email me directly</a>.'})
+.then(function(){btn.disabled=false});
+});
 })();
 </script>
 </body>
