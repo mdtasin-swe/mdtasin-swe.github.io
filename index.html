@@ -467,7 +467,7 @@ var ctrl=window.AbortController?new AbortController():null;
 var tm2=setTimeout(function(){if(ctrl)ctrl.abort()},15000);
 fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'97286785-6f07-4b9a-a5f6-348f16ee5f18',name:n,email:em,message:m,subject:'Portfolio message from '+n,from_name:'Portfolio website'}),signal:ctrl?ctrl.signal:undefined})
 .then(function(r){return r.json()})
-.then(function(d){clearTimeout(tm2);if(d&&d.success){f.reset();st.textContent='Thank you! Your message was sent. I will reply soon.'}else{throw new Error('not sent')}})
+.then(function(d){clearTimeout(tm2);if(d&&d.success){f.reset();st.textContent='Thank you! Your message was sent. Md Tasin will reply soon.'}else{throw new Error('not sent')}})
 .catch(function(){st.innerHTML='Could not send right now. <a href="mailto:mdtasin1028@gmail.com">Email me directly</a>.'})
 .then(function(){btn.disabled=false});
 });
