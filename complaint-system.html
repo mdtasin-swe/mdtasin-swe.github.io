@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Management System (Web Version) | Md Tasin</title>
+<meta name="description" content="Web version of Md Tasin's Complaint Management System, originally a console project in C. Submit, track and resolve complaints in the browser.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mdtasin-swe.github.io/complaint-system.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ebe6dc;--ink:#121212;--card:#f5f3ed;--fld:#efebe1;--mut:#4a473f;--ac:#e4572e;--ln:rgba(18,18,18,.14);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--ln);font:.78rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.top a{text-decoration:none;font-weight:700}
+.top a:hover{color:var(--ac)}
+.wrap{max-width:1180px;margin:0 auto;padding:46px 24px 60px}
+.lb{display:flex;align-items:center;gap:10px;font:500 .78rem var(--mono);letter-spacing:.2em;text-transform:uppercase}
+.lb:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac)}
+h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1;letter-spacing:-.045em;font-weight:800;margin:16px 0 14px}
+.lead{color:var(--mut);max-width:680px;margin-bottom:30px}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:28px;padding:30px}
+.auth{max-width:520px}
+.seg{display:flex;gap:8px;margin-bottom:22px}
+.seg button{flex:1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.side{display:grid;gap:8px}
+.side button,.seg button{font-family:inherit;font-weight:600;font-size:.92rem;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid var(--ln);background:var(--card);cursor:pointer;transition:.2s}
+.side button:hover,.seg button:hover{border-color:var(--ink)}
+.side button.on,.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:18px}
+h4{font-size:1.1rem;margin:2px 0 6px}
+label{display:block;font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:7px;background:var(--fld);color:var(--ink);border:1px solid var(--ln);border-radius:14px;padding:13px 16px;font:400 1rem "Plus Jakarta Sans",system-ui,sans-serif;text-transform:none;letter-spacing:0}
+textarea{min-height:110px;resize:vertical}
+.btn{font-family:inherit;font-weight:600;font-size:1rem;background:var(--ink);color:#fff;border:0;border-radius:40px;padding:13px 28px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.22)}
+.btn.sm{padding:9px 18px;font-size:.88rem}
+.btn.red{background:#b3321a}
+.note{margin:16px 0;padding:13px 16px;border-radius:14px;font-weight:500}
+.note.ok{background:#d9ecd8;border:1px solid #9cc79a}
+.note.err{background:#f6d8d2;border:1px solid #d99a8d}
+.hint{font-size:.9rem;color:var(--mut);margin-top:16px}
+.cc{background:#fff;border:1px solid var(--ln);border-radius:20px;padding:20px;margin-bottom:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ch b{font:700 .9rem var(--mono)}
+.bd{font:700 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.s-pending{background:#f3e3b0}.s-in-progress{background:#cfe3f7}.s-resolved{background:#cfe9d2}.s-withdrawn{background:#e2dfd8}
+.meta{font-size:.86rem;color:var(--mut);margin-bottom:10px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:.95rem}
+.kv span{color:var(--mut)}
+.tot{font:500 .8rem var(--mono);color:var(--mut);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-bottom:22px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln)}
+th{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rep div{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:18px}
+.rep p{display:flex;justify-content:space-between;padding:4px 0;font-size:.95rem}
+.foot{margin-top:28px;font-size:.88rem;color:var(--mut);max-width:760px}
+.foot a{color:var(--ac);font-weight:600}
+@media(max-width:860px){.cols{grid-template-columns:1fr}.side{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.rep{grid-template-columns:1fr}.kv{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">← Back to portfolio</a><span>Web version of a C console project</span></header>
+<main class="wrap">
+<p class="lb">Md Tasin · Project</p>
+<h1>Complaint Management System</h1>
+<p class="lead">Users register and submit complaints, admins review, prioritize and resolve them. This is the browser version of the original console program written in C, with the same features: roles, unique IDs, status history, search, filters and reports.</p>
+<div id="app"></div>
+<p class="foot">Demo only: everything is saved in this browser (localStorage), nothing is sent to a server, so please do not use a real password. The original C source code is on <a href="https://github.com/mdtasin-swe/complaint-management-system" target="_blank" rel="noopener">GitHub</a>.</p>
+</main>
+<script>
+(function(){
+var KEY='cms_db_v1',CATS=['Academic','Facilities','Staff','IT/Technical','Other'],STAT=['Pending','In Progress','Resolved','Withdrawn'],PRI=['Low','Medium','High','Not Set'];
+var $=function(s,c){return(c||document).querySelector(s)};
+function now(){var d=new Date(),p=function(n){return(n<10?'0':'')+n};return p(d.getDate())+'-'+p(d.getMonth()+1)+'-'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var db=load(),me=null,tab='',authTab='login',flash='',um='';
+function load(){var d=null;try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!d||!d.users||!d.complaints||!d.logs)d={users:[],complaints:[],logs:[]};
+if(d.users.length===0)d.users.push({username:'admin',password:'admin123',role:'admin',date:now()});
+return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+save();
+function cid(n){return'CMP-'+String(n).padStart(3,'0')}
+function parseId(s){var m=/^(?:cmp-?)?(\d+)$/i.exec(String(s).trim());return m?parseInt(m[1],10):-1}
+function getC(id){return db.complaints.filter(function(c){return c.id===id})[0]}
+function findU(n){return db.users.filter(function(u){return u.username===n})[0]}
+function nextId(){var m=0;db.complaints.forEach(function(c){if(c.id>m)m=c.id});return m+1}
+function log(id,st,rem,by){db.logs.push({id:id,status:st,remarks:rem,by:by,date:now()})}
+function removeC(id){db.complaints=db.complaints.filter(function(c){return c.id!==id});db.logs=db.logs.filter(function(l){return l.id!==id})}
+function note(t,m){return'<div class="note '+t+'">'+esc(m)+'</div>'}
+function okUser(s){return/^[A-Za-z0-9_]{3,20}$/.test(s)}
+function okPass(s){return s.length>=4&&s.length<=20&&!/\s/.test(s)}
+function own(c){return c.username===me.username}
+function count(u){return db.complaints.filter(function(c){return c.username===u}).length}
+function card(c){return'<div class="cc"><div class="ch"><b>'+cid(c.id)+'</b><span class="bd s-'+c.status.toLowerCase().replace(/ /g,'-')+'">'+esc(c.status)+'</span></div><h4>'+esc(c.title)+'</h4><p class="meta">Submitted by '+esc(c.username)+' · '+esc(c.date)+'</p><div class="kv"><span>Category</span><div>'+esc(c.category)+'</div><span>Description</span><div>'+esc(c.description)+'</div><span>Priority</span><div>'+esc(c.priority)+'</div><span>Assigned team</span><div>'+esc(c.team||'Not assigned')+'</div><span>Remarks</span><div>'+esc(c.remarks||'None')+'</div></div></div>'}
+function list(a,empty){return a.length?a.map(card).join('')+'<p class="tot">Total: '+a.length+' complaint(s)</p>':'<p class="hint">'+(empty||'No complaints found.')+'</p>'}
+function sel(n,o){return'<select name="'+n+'">'+o.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')+'</select>'}
+function idIn(){return'<label>Complaint ID<input name="i" placeholder="CMP-001, cmp001 or 1" required></label>'}
+function scope(){return me.role==='admin'?db.complaints:db.complaints.filter(own)}
+
+var UM=[['submit','Submit Complaint'],['mine','My Complaints'],['track','Track Status'],['history','Status History'],['search','Search'],['withdraw','Withdraw'],['password','Change Password']];
+var AM=[['all','All Complaints'],['update','Update Status'],['priority','Assign Priority'],['team','Assign Team'],['filter','Filter'],['search','Search'],['history','Status History'],['delete','Delete Complaint'],['report','Summary Report'],['users','Manage Users'],['password','Change Password']];
+
+var V={
+submit:function(){return'<h3>Submit Complaint</h3><form data-f="submit"><label>Title<input name="t" maxlength="79" required></label><label>Category'+sel('c',CATS)+'</label><label>Description<textarea name="d" maxlength="299" required></textarea></label><button class="btn">Submit</button></form><div id="out"></div>'},
+mine:function(){return'<h3>My Complaints</h3>'+list(db.complaints.filter(own))},
+track:function(){return'<h3>Track Complaint Status</h3><form data-f="track">'+idIn()+'<button class="btn">Track</button></form><div id="out"></div>'},
+history:function(){return'<h3>Status History</h3><form data-f="history">'+idIn()+'<button class="btn">Show history</button></form><div id="out"></div>'},
+search:function(){return'<h3>Search Complaints</h3><form data-f="search"><label>Keyword<input name="k" maxlength="49" required></label><button class="btn">Search</button></form><p class="hint">Searches titles and descriptions, not case-sensitive.</p><div id="out"></div>'},
+withdraw:function(){return'<h3>Withdraw Complaint</h3><form data-f="withdraw">'+idIn()+'<button class="btn red">Withdraw</button></form><p class="hint">Only complaints with status Pending can be withdrawn.</p><div id="out"></div>'},
+password:function(){return'<h3>Change Password</h3><form data-f="password"><label>Current password<input name="o" type="password" required></label><label>New password (4-20 characters, no spaces)<input name="n" type="password" required></label><label>Confirm new password<input name="c" type="password" required></label><button class="btn">Change password</button></form><div id="out"></div>'},
+all:function(){return'<h3>All Complaints</h3>'+list(db.complaints)},
+update:function(){return'<h3>Update Status &amp; Remarks</h3><form data-f="update">'+idIn()+'<label>New status'+sel('s',STAT.slice(0,3))+'</label><label>Remarks (optional)<input name="r" maxlength="199"></label><button class="btn">Update</button></form><div id="out"></div>'},
+priority:function(){return'<h3>Assign Priority</h3><form data-f="priority">'+idIn()+'<label>Priority'+sel('p',PRI.slice(0,3))+'</label><button class="btn">Assign</button></form><div id="out"></div>'},
+team:function(){return'<h3>Assign Resolution Team</h3><form data-f="team">'+idIn()+'<label>Team name<input name="t" maxlength="39" placeholder="e.g. IT Support" required></label><button class="btn">Assign</button></form><div id="out"></div>'},
+filter:function(){var g=function(l,a){return'<optgroup label="'+l+'">'+a.map(function(x){return'<option>'+esc(x)+'</option>'}).join('')+'</optgroup>'};return'<h3>Filter Complaints</h3><form data-f="filter"><label>Show complaints with<select name="v">'+g('Status',STAT)+g('Category',CATS)+g('Priority',PRI)+'</select></label><button class="btn">Filter</button></form><div id="out"></div>'},
+delete:function(){return'<h3>Delete Complaint</h3><form data-f="del">'+idIn()+'<button class="btn red">Delete</button></form><p class="hint">This also removes the full status history of the complaint.</p><div id="out"></div>'},
+report:function(){var by=function(a,f){return a.map(function(x){return'<p><span>'+esc(x)+'</span><b>'+db.complaints.filter(function(c){return c[f]===x}).length+'</b></p>'}).join('')};return'<h3>Complaint Summary Report</h3><p class="tot" style="margin:0 0 14px">Total complaints: '+db.complaints.length+'</p><div class="rep"><div><h4>By status</h4>'+by(STAT,'status')+'</div><div><h4>By category</h4>'+by(CATS,'category')+'</div><div><h4>By priority</h4>'+by(['High','Medium','Low','Not Set'],'priority')+'</div></div>'},
+users:function(){var m=um;um='';return'<h3>Manage Users</h3>'+m+'<table><tr><th>No.</th><th>Username</th><th>Role</th><th>Registered</th><th>Complaints</th><th></th></tr>'+db.users.map(function(u,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(u.username)+'</td><td>'+u.role+'</td><td>'+esc(u.date)+'</td><td>'+count(u.username)+'</td><td>'+(u.role==='admin'?'':'<button class="btn sm red" data-du="'+esc(u.username)+'">Delete</button>')+'</td></tr>'}).join('')+'</table><p class="tot" style="margin:-10px 0 22px">Total accounts: '+db.users.length+'</p><h4>Add a new admin</h4><form data-f="addadmin" style="margin-top:12px"><label>Username (3-20 letters, digits or _)<input name="n" required></label><label>Password (4-20 characters, no spaces)<input name="p" type="password" required></label><label>Confirm password<input name="c" type="password" required></label><button class="btn">Add admin</button></form>'}
+};
+
+var F={
+login:function(f){var u=findU(f.n.value.trim());if(!u||u.password!==f.p.value)return note('err','Invalid username or password.');me=u;tab='';app()},
+register:function(f){var n=f.n.value.trim(),p=f.p.value;
+if(!okUser(n))return note('err','Invalid username. Use 3-20 letters, digits or underscore, no spaces.');
+if(findU(n))return note('err','This username is already taken.');
+if(!okPass(p))return note('err','Invalid password. Use 4-20 characters without spaces.');
+if(p!==f.c.value)return note('err','Passwords do not match.');
+db.users.push({username:n,password:p,role:'user',date:now()});save();flash=note('ok','Registration successful! Account \''+n+'\' created. You can log in now.');authTab='login';app()},
+addadmin:function(f){var n=f.n.value.trim(),p=f.p.value;
+if(!okUser(n))um=note('err','Invalid username. Use 3-20 letters, digits or underscore, no spaces.');
+else if(findU(n))um=note('err','This username is already taken.');
+else if(!okPass(p))um=note('err','Invalid password. Use 4-20 characters without spaces.');
+else if(p!==f.c.value)um=note('err','Passwords do not match.');
+else{db.users.push({username:n,password:p,role:'admin',date:now()});save();um=note('ok','Registration successful! Admin account \''+n+'\' created.')}
+app()},
+submit:function(f){var t=f.t.value.trim(),d=f.d.value.trim();if(!t||!d)return note('err','Title and description are required.');
+var c={id:nextId(),username:me.username,title:t.slice(0,79),category:f.c.value,description:d.slice(0,299),priority:'Not Set',team:'',date:now(),status:'Pending',remarks:''};
+db.complaints.push(c);log(c.id,'Pending','Complaint submitted',me.username);save();f.reset();
+return note('ok','Complaint submitted successfully! Your Complaint ID is '+cid(c.id))},
+track:function(f){var c=getC(parseId(f.i.value));if(!c||c.username!==me.username)return note('err','No complaint with this ID was found in your account.');return card(c)},
+history:function(f){var c=getC(parseId(f.i.value));if(!c||(me.role!=='admin'&&c.username!==me.username))return note('err','Complaint not found.');
+var l=db.logs.filter(function(x){return x.id===c.id});
+return'<h4>History of '+cid(c.id)+' ('+esc(c.title)+')</h4>'+(l.length?l.map(function(x,i){return'<div class="cc"><div class="ch"><b>'+(i+1)+'. '+esc(x.date)+'</b><span class="bd s-'+x.status.toLowerCase().replace(/ /g,'-')+'">'+esc(x.status)+'</span></div><p class="meta">by '+esc(x.by)+'</p><p>Remarks: '+esc(x.remarks||'None')+'</p></div>'}).join(''):'<p class="hint">No history found.</p>')},
+search:function(f){var k=f.k.value.trim().toLowerCase(),a=scope().filter(function(c){return c.title.toLowerCase().indexOf(k)>-1||c.description.toLowerCase().indexOf(k)>-1});
+return a.length?a.map(card).join('')+'<p class="tot">'+a.length+' complaint(s) found.</p>':note('err','No complaint matches \''+f.k.value.trim()+'\'.')},
+withdraw:function(f){var c=getC(parseId(f.i.value));if(!c||c.username!==me.username)return note('err','No complaint with this ID was found in your account.');
+if(c.status!=='Pending')return note('err','Only complaints with status \'Pending\' can be withdrawn.');
+if(!confirm('Are you sure you want to withdraw '+cid(c.id)+'?'))return note('err','Cancelled.');
+c.status='Withdrawn';log(c.id,'Withdrawn','Withdrawn by the user',me.username);save();f.reset();return note('ok','Complaint '+cid(c.id)+' has been withdrawn.')},
+password:function(f){var u=findU(me.username);if(u.password!==f.o.value)return note('err','Current password is wrong.');
+if(!okPass(f.n.value))return note('err','Invalid password. Use 4-20 characters without spaces.');
+if(f.n.value!==f.c.value)return note('err','Passwords do not match.');
+u.password=f.n.value;save();f.reset();return note('ok','Password changed successfully.')},
+update:function(f){var c=getC(parseId(f.i.value));if(!c)return note('err','Complaint not found.');
+if(c.status==='Withdrawn')return note('err','This complaint was withdrawn by the user and cannot be updated.');
+var r=f.r.value.trim();c.status=f.s.value;c.remarks=r;log(c.id,c.status,r,me.username);save();return note('ok','Status of '+cid(c.id)+' updated successfully.')+card(c)},
+priority:function(f){var c=getC(parseId(f.i.value));if(!c)return note('err','Complaint not found.');c.priority=f.p.value;save();return note('ok','Priority of '+cid(c.id)+' set to '+c.priority+'.')},
+team:function(f){var c=getC(parseId(f.i.value));if(!c)return note('err','Complaint not found.');var t=f.t.value.trim();if(!t)return note('err','Team name is required.');c.team=t.slice(0,39);save();return note('ok','Complaint '+cid(c.id)+' assigned to team \''+c.team+'\'.')},
+filter:function(f){var o=f.v.selectedOptions[0],g=o.parentNode.label,k=o.value,fld=g==='Status'?'status':g==='Category'?'category':'priority';
+var a=db.complaints.filter(function(c){return c[fld]===k});
+return a.length?a.map(card).join('')+'<p class="tot">'+a.length+' complaint(s) found for \''+esc(k)+'\'.</p>':note('err','No complaints match \''+k+'\'.')},
+del:function(f){var c=getC(parseId(f.i.value));if(!c)return note('err','Complaint not found.');
+if(!confirm('Delete '+cid(c.id)+' ('+c.title+')? Its status history is removed too.'))return note('err','Delete cancelled.');
+removeC(c.id);save();f.reset();return note('ok','Complaint deleted successfully.')}
+};
+
+function delUser(n){var u=findU(n);if(!u||u.role==='admin'){um=note('err','Admin accounts cannot be deleted.');return app()}
+if(!confirm('This also deletes all complaints of this user. Continue?'))return;
+var ids=db.complaints.filter(function(c){return c.username===n}).map(function(c){return c.id});
+ids.forEach(removeC);db.users=db.users.filter(function(x){return x.username!==n});save();
+um=note('ok','User \''+n+'\' and '+ids.length+' complaint(s) deleted.');app()}
+
+function auth(){var fl=flash;flash='';
+var lf='<form data-f="login"><label>Username<input name="n" autocomplete="username" required></label><label>Password<input name="p" type="password" autocomplete="current-password" required></label><button class="btn">Log in</button></form><p class="hint">Demo admin account: <b>admin</b> / <b>admin123</b>. Or register as a user to submit complaints.</p>';
+var rf='<form data-f="register"><label>Username (3-20 letters, digits or _)<input name="n" required></label><label>Password (4-20 characters, no spaces)<input name="p" type="password" required></label><label>Confirm password<input name="c" type="password" required></label><button class="btn">Register</button></form>';
+return'<div class="panel auth"><div class="seg"><button data-at="login" class="'+(authTab==='login'?'on':'')+'">Login</button><button data-at="register" class="'+(authTab==='register'?'on':'')+'">Register</button></div>'+fl+(authTab==='login'?lf:rf)+'<div id="out"></div></div>'}
+function shell(){var m=me.role==='admin'?AM:UM;if(!tab)tab=m[0][0];
+return'<div class="panel"><div class="bar"><span>Logged in as <b>'+esc(me.username)+'</b> ('+me.role+')</span><button class="btn sm" data-logout="1">Log out</button></div><div class="cols"><nav class="side">'+m.map(function(x){return'<button data-t="'+x[0]+'" class="'+(x[0]===tab?'on':'')+'">'+x[1]+'</button>'}).join('')+'</nav><section>'+V[tab]()+'</section></div></div>'}
+function app(){$('#app').innerHTML=me?shell():auth()}
+
+$('#app').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.t){tab=b.dataset.t;app()}
+else if(b.dataset.logout){me=null;authTab='login';tab='';app()}
+else if(b.dataset.at){authTab=b.dataset.at;flash='';app()}
+else if(b.dataset.du){delUser(b.dataset.du)}});
+$('#app').addEventListener('submit',function(e){var f=e.target;if(!f.dataset||!f.dataset.f)return;e.preventDefault();var r=F[f.dataset.f](f);if(typeof r==='string'){var o=$('#out');if(o)o.innerHTML=r}});
+app();
+})();
+</script>
+</body>
+</html>
