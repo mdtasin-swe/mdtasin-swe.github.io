@@ -143,6 +143,38 @@ body.dark nav{background:rgba(15,16,16,.86)}
 .tm:before{content:"Terminal";display:block;color:#7c796f;margin-bottom:8px}
 .dv .btn{margin-top:26px;margin-right:12px;background:#f3f0e8;color:#101211}
 .dv .btn i{background:#101211;color:#f3f0e8}
+/* app tour */
+.tour{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start;margin-top:6px}
+.steps{display:grid;gap:12px}
+.ts{display:block;width:100%;text-align:left;background:#1a1d1b;border:1px solid rgba(243,240,232,.14);color:inherit;font-family:inherit;border-radius:18px;padding:16px 20px;cursor:pointer;transition:.25s}
+.ts:hover{border-color:rgba(243,240,232,.4)}
+.ts b{display:flex;align-items:center;gap:14px;font-size:1.05rem;margin:0}
+.ts b i{font-style:normal;flex:0 0 32px;height:32px;border-radius:50%;border:1px solid rgba(243,240,232,.3);display:flex;align-items:center;justify-content:center;font:700 .85rem var(--mono)}
+.ts p{display:none;margin:8px 0 0 46px;color:#b9b5a8;font-size:.95rem}
+.ts.on{background:#262a28;border-color:rgba(243,240,232,.5)}
+.ts.on b i{background:#f3f0e8;color:#101211;border-color:#f3f0e8}
+.ts.on p{display:block}
+.fr{background:#0b0d0c;border:1px solid rgba(243,240,232,.14);border-radius:26px;padding:14px;max-width:470px;width:100%;justify-self:center}
+.dots{display:flex;gap:6px;padding:2px 6px 12px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#3a3f3b}
+.mk{background:#ebe6dc;color:#121212;border-radius:16px;padding:20px;min-height:350px;font-size:.85rem}
+.mk h5{font-size:1.1rem;margin-bottom:14px}
+.mk .f{margin-bottom:10px}
+.mk .f span{display:block;font:500 .62rem var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.mk .f div{background:#f5f3ed;border:1px solid rgba(18,18,18,.14);border-radius:10px;padding:9px 12px;color:#6b675f}
+.mk .go2{display:inline-block;background:#121212;color:#fff;border-radius:20px;padding:8px 20px;font-weight:600;margin-top:4px}
+.mk .ok2{background:#d9ecd8;border:1px solid #9cc79a;border-radius:10px;padding:9px 12px;margin-top:12px}
+.mk .hint2{color:#6b675f;margin-top:12px}
+.mk .row{background:#fff;border:1px solid rgba(18,18,18,.14);border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mk .row small{display:block;color:#6b675f}
+.mk .pill{font:700 .58rem var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:14px;white-space:nowrap}
+.p1{background:#f3e3b0}.p2{background:#cfe3f7}.p3{background:#cfe9d2}
+.mk .rep2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mk .rep2 div{background:#fff;border:1px solid rgba(18,18,18,.14);border-radius:12px;padding:10px}
+.mk .rep2 b{display:block;margin-bottom:6px}
+.mk .rep2 p{display:flex;justify-content:space-between;padding:2px 0}
+.cap{font:.7rem var(--mono);color:#8d8a80;text-align:center;margin-top:10px}
+@media(max-width:980px){.tour{grid-template-columns:1fr}}
 /* skills */
 .rw{margin-top:46px;border-top:1px solid var(--ln)}
 .r{display:grid;grid-template-columns:325px 1fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--ln);align-items:center}
@@ -216,6 +248,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
 <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M5 21h14"/></symbol>
 <symbol id="lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
 <symbol id="pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
@@ -318,6 +351,18 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <article class="dv" id="c" hidden>
 <p class="lb">C Programming · Console app</p><h3>Complaint Management System</h3>
 <p>A console-based system built in C. Users can submit and track complaints, and admins can review, prioritize and resolve them, all from a simple text menu. All data is saved to files, so nothing is lost when the program closes. A web version of the same system now runs in the browser, so you can try it right here.</p>
+<h4>App tour</h4>
+<div class="tour">
+<div class="steps">
+<button class="ts on" data-s="0"><b><i>1</i>Log in</b><p>Users and admins sign in from one screen. The system checks the username and password and opens the right menu for the role.</p></button>
+<button class="ts" data-s="1"><b><i>2</i>Create an account</b><p>New users register with a username and password. Usernames must be 3-20 letters, digits or underscore, and passwords 4-20 characters.</p></button>
+<button class="ts" data-s="2"><b><i>3</i>Submit a complaint</b><p>A user writes a title, picks a category and describes the problem. Every complaint gets a unique ID like CMP-001 and starts as Pending.</p></button>
+<button class="ts" data-s="3"><b><i>4</i>Track and withdraw</b><p>Users follow the status of their own complaints, read the full history and can withdraw a complaint that is still Pending.</p></button>
+<button class="ts" data-s="4"><b><i>5</i>Admin dashboard</b><p>Admins see every complaint, update the status with remarks, set a priority and assign a resolution team such as IT Support.</p></button>
+<button class="ts" data-s="5"><b><i>6</i>Reports and users</b><p>A summary report shows totals by status, category and priority, and admins can add other admins or remove users.</p></button>
+</div>
+<div><div class="fr"><div class="dots"><i></i><i></i><i></i></div><div class="mk" id="mk"></div></div><p class="cap">Illustration of the web version</p></div>
+</div>
 <h4>What is inside</h4>
 <div class="fg">
 <div class="fc"><svg class="ic"><use href="#lock"/></svg><b>Role-based access</b><span>Users register and log in to follow their own complaints. Admins get a separate menu, and no user can see another user's complaints.</span></div>
@@ -333,7 +378,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         track · withdraw (Pending)
 [Admin] review · priority · team
         status history · search · reports</div>
-<a class="btn" href="complaint-system.html">Try the web version <i><svg class="ic"><use href="#arrow"/></svg></i></a><a class="btn" href="https://github.com/mdtasin-swe/complaint-management-system" target="_blank" rel="noopener">View on GitHub <i><svg class="ic"><use href="#code"/></svg></i></a><br>
+<a class="btn" href="complaint-system.html" target="_blank" rel="noopener">Live Demo <i><svg class="ic"><use href="#ext"/></svg></i></a><a class="btn" href="https://github.com/mdtasin-swe/complaint-management-system" target="_blank" rel="noopener">View on GitHub <i><svg class="ic"><use href="#code"/></svg></i></a><br>
 <button class="bk" data-back>← Back to the doors</button>
 </article>
 
@@ -451,6 +496,19 @@ function counters(){$$('.cn').forEach(function(n){var to=+n.dataset.to,c=0;n.tex
 var doors=$('#doors');
 $$('.dr').forEach(function(b){b.addEventListener('click',function(){doors.hidden=true;$$('.dv').forEach(function(a){a.hidden=a.id!==b.dataset.d});$('#projects').scrollIntoView()})});
 $$('[data-back]').forEach(function(b){b.addEventListener('click',function(){$$('.dv').forEach(function(a){a.hidden=true});doors.hidden=false;$('#projects').scrollIntoView()})});
+
+/* app tour (C project) */
+var MK=[
+'<h5>Login</h5><div class="f"><span>Username</span><div>tasin_1</div></div><div class="f"><span>Password</span><div>••••••••</div></div><span class="go2">Log in</span><p class="hint2">Users and admins use the same login screen.</p>',
+'<h5>Register</h5><div class="f"><span>Username (3-20 letters, digits or _)</span><div>new_user</div></div><div class="f"><span>Password</span><div>••••••••</div></div><div class="f"><span>Confirm password</span><div>••••••••</div></div><span class="go2">Register</span>',
+'<h5>Submit Complaint</h5><div class="f"><span>Title</span><div>Printer not working in Lab 2</div></div><div class="f"><span>Category</span><div>IT/Technical</div></div><div class="f"><span>Description</span><div>The printer shows an error and does not print.</div></div><span class="go2">Submit</span><div class="ok2">Complaint submitted successfully! Your Complaint ID is CMP-001</div>',
+'<h5>My Complaints</h5><div class="row"><div><b>CMP-001</b><small>Printer not working in Lab 2</small></div><span class="pill p2">In Progress</span></div><div class="row"><div><b>CMP-002</b><small>Wi-Fi is slow in the library</small></div><span class="pill p1">Pending</span></div><span class="go2">Withdraw CMP-002</span><div class="ok2">Only Pending complaints can be withdrawn.</div>',
+'<h5>All Complaints</h5><div class="row"><div><b>CMP-001</b><small>High · IT Support</small></div><span class="pill p2">In Progress</span></div><div class="row"><div><b>CMP-002</b><small>Medium · Facilities Team</small></div><span class="pill p1">Pending</span></div><div class="row"><div><b>CMP-003</b><small>Low · Staff Office</small></div><span class="pill p3">Resolved</span></div><span class="go2">Update status</span>',
+'<h5>Summary Report</h5><div class="rep2"><div><b>By status</b><p><span>Pending</span>2</p><p><span>In Progress</span>1</p><p><span>Resolved</span>3</p></div><div><b>By category</b><p><span>Academic</span>1</p><p><span>Facilities</span>2</p><p><span>IT</span>3</p></div><div><b>By priority</b><p><span>High</span>1</p><p><span>Medium</span>2</p><p><span>Low</span>3</p></div></div><p class="hint2">Admins can also add admins and delete users.</p>'
+];
+var ts=$$('.ts'),mk=$('#mk');
+function tour(i){ts.forEach(function(b,k){b.classList.toggle('on',k===i)});mk.innerHTML=MK[i]}
+ts.forEach(function(b,k){b.addEventListener('click',function(){tour(k)})});tour(0);
 
 /* story */
 var yrs=['2026','2024','2022'],prs=['2026 - Present','HSC · 2024','SSC · 2022'],si=0,tm,ti=$$('.ti');
