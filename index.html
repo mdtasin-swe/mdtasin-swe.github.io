@@ -110,7 +110,7 @@ body.dark nav{background:rgba(15,16,16,.86)}
 #projects .lb{color:#cfcabd}
 #projects h2.b em{color:#6b706c}
 .lead2{margin-top:18px;color:#bdb8aa}
-.drs{display:grid;grid-template-columns:repeat(4,1fr);gap:50px 30px;margin-top:50px}
+.drs{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 30px;margin-top:50px}
 .dw h3{font-size:1.6rem;letter-spacing:-.03em;margin:26px 0 14px}
 .dr{position:relative;width:100%;aspect-ratio:443/640;border:0;cursor:pointer;border-radius:999px 999px 6px 6px;padding:14px;background:#3a3f3b;display:block;transition:transform .35s}
 .dr:hover{transform:translateY(-6px)}
@@ -120,6 +120,7 @@ body.dark nav{background:rgba(15,16,16,.86)}
 .green .pn{background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 11px),linear-gradient(#4f9a6f,#276340)}
 .purple .pn{background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 11px),linear-gradient(#80609e,#4f2f78)}
 .orange .pn{background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 11px),linear-gradient(#c8703f,#8a3f1d)}
+.teal .pn{background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 11px),linear-gradient(#2f8f93,#155357)}
 .pt{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:58%;background:linear-gradient(#e7cf84,#b8933a);color:#3b2d0a;text-align:center;padding:12px 8px;font:700 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;box-shadow:0 4px 10px rgba(0,0,0,.3);border-radius:3px;z-index:2}
 .hd{position:absolute;right:11%;top:56%;width:12px;height:48px;border-radius:8px;background:linear-gradient(90deg,#f3dc92,#b8933a);z-index:2}
 .ho{position:absolute;right:11.3%;top:calc(56% + 62px);width:10px;height:16px;border:3px solid #d1ad4f;border-radius:6px;z-index:2}
@@ -314,7 +315,7 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </div>
 </div>
 <div class="sg">
-<div class="st"><b class="cn" data-to="2">2</b><small>Projects built</small></div>
+<div class="st"><b class="cn" data-to="3">3</b><small>Projects built</small></div>
 <div class="st"><b class="cn" data-to="4">4</b><small>Core tools: Python, C, Java, MySQL</small></div>
 </div>
 </div></section>
@@ -333,7 +334,16 @@ footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <h3>Python &amp; Java</h3><ul class="ck"><li><svg class="ic"><use href="#check"/></svg>More projects coming soon</li><li><svg class="ic"><use href="#check"/></svg>Learning by building</li><li><svg class="ic"><use href="#check"/></svg>Data Structures &amp; Algorithms</li></ul></div>
 <div class="dw"><button class="dr orange" data-d="calc" aria-label="Open Scientific Calculator"><span class="pn"></span><span class="pt">Scientific<br>Calculator</span><span class="hd"></span><span class="ho"></span><span class="en">Click to enter</span></button>
 <h3>Scientific Calculator</h3><ul class="ck"><li><svg class="ic"><use href="#check"/></svg>Free for everyone to use</li><li><svg class="ic"><use href="#check"/></svg>Trigonometry, log and powers</li><li><svg class="ic"><use href="#check"/></svg>Runs in your browser</li></ul></div>
+<div class="dw"><button class="dr teal" data-d="bmi" aria-label="Open BMI Calculator"><span class="pn"></span><span class="pt">BMI<br>Calculator</span><span class="hd"></span><span class="ho"></span><span class="en">Click to enter</span></button>
+<h3>BMI Calculator</h3><ul class="ck"><li><svg class="ic"><use href="#check"/></svg>Check your weight category</li><li><svg class="ic"><use href="#check"/></svg>Food and exercise tips</li><li><svg class="ic"><use href="#check"/></svg>In Bangla</li></ul></div>
 </div></div>
+
+<article class="dv" id="bmi" hidden>
+<p class="lb">Web tool</p><h3>BMI Calculator</h3>
+<p>Enter age, height and weight to see your BMI, a healthy weight range and simple food and exercise advice in Bangla.</p>
+<a class="btn" href="bmi-calculator.html" target="_blank" rel="noopener">Open BMI Calculator <i><svg class="ic"><use href="#ext"/></svg></i></a><br>
+<button class="bk" data-back>← Back to the doors</button>
+</article>
 
 <article class="dv" id="calc" hidden>
 <p class="lb">Web tool</p><h3>Scientific Calculator</h3>

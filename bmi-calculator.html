@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BMI ক্যালকুলেটর | Md Tasin</title>
+<meta name="description" content="বয়স, উচ্চতা ও ওজন দিয়ে BMI, স্বাভাবিক ওজন এবং খাবার ও ব্যায়ামের পরামর্শ।">
+<style>
+:root{--bg:#eef6f2;--card:#fff;--ink:#10271f;--mut:#566b63;--ln:#d5e5de;--ac:#0f7b5f;--c:#0f7b5f}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1612;--card:#13231d;--ink:#eaf5f0;--mut:#9db5ab;--ln:#254038;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Hind Siliguri","Nirmala UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:20px 14px}
+main{max-width:620px;margin:auto;display:grid;gap:16px}
+a{color:var(--ac)}
+h1{font-size:2rem;line-height:1.3}
+h2{font-size:1.15rem;margin-bottom:6px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:22px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,button{font:inherit;color:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg)}
+.row{display:flex;gap:10px}
+button{cursor:pointer;background:var(--ac);color:#fff;border:0;font-weight:700;margin-top:18px}
+:focus-visible{outline:3px solid #e8a21a;outline-offset:2px}
+#err{color:#d3452f;margin-top:8px}
+#num{font-size:4.5rem;font-weight:800;color:var(--c);line-height:1.1;text-align:center}
+#cat{text-align:center;font-size:1.3rem;font-weight:700;color:var(--c)}
+.bar{position:relative;height:14px;border-radius:9px;margin:20px 0 6px;background:linear-gradient(90deg,#3b8fd9 0 14%,#1f9d63 14% 32%,#e8a21a 32% 50%,#d9482f 50%)}
+.bar i{position:absolute;top:-6px;width:6px;height:26px;margin-left:-3px;border-radius:4px;background:var(--ink);transition:left .6s}
+.sc{display:flex;justify-content:space-between;color:var(--mut);font-size:.8rem}
+ul{padding-left:20px}
+small,.mut{color:var(--mut)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← পোর্টফোলিওতে ফিরুন</a>
+<header><h1>আপনার ওজন কি ঠিক আছে?</h1><p class="mut">বয়স, উচ্চতা আর ওজন দিন। সাথে সাথে ফল ও পরামর্শ পাবেন।</p></header>
+<form class="box" id="f" novalidate>
+<label for="age">বয়স (বছর)</label><input id="age" type="number" inputmode="numeric" placeholder="যেমন ২২ → 22">
+<label for="unit">উচ্চতার একক</label><select id="unit"><option value="ft">ফুট ও ইঞ্চি</option><option value="cm">সেন্টিমিটার</option></select>
+<div class="row" id="ftbox" style="margin-top:8px"><input id="ft" type="number" inputmode="numeric" placeholder="ফুট" aria-label="ফুট"><input id="in" type="number" inputmode="decimal" placeholder="ইঞ্চি" aria-label="ইঞ্চি"></div>
+<input id="cm" type="number" inputmode="decimal" placeholder="সেন্টিমিটার" aria-label="সেন্টিমিটার" style="margin-top:8px" hidden>
+<label for="kg">ওজন (কেজি)</label><input id="kg" type="number" inputmode="decimal" placeholder="যেমন 65">
+<button>ফলাফল দেখুন</button>
+<p id="err" role="alert"></p>
+</form>
+<div id="out" hidden>
+<div class="box" aria-live="polite">
+<div id="num"></div><div id="cat"></div>
+<div class="bar"><i id="pin"></i></div>
+<div class="sc"><span>কম</span><span>স্বাভাবিক</span><span>বেশি</span><span>স্থূলতা</span></div>
+<p id="range" style="margin-top:14px;text-align:center"></p>
+<button type="button" id="copy">ফলাফল কপি করুন</button>
+</div>
+<div class="box" style="margin-top:16px"><h2>কী খাবেন</h2><ul id="eat"></ul></div>
+<div class="box" style="margin-top:16px"><h2>কী কমাবেন</h2><ul id="less"></ul></div>
+<div class="box" style="margin-top:16px"><h2>এখন কী করবেন</h2><ul id="do"></ul></div>
+</div>
+<small>এটি সাধারণ ধারণা, রোগ নির্ণয় নয়। গর্ভবতী, বুকের দুধ খাওয়ান এমন মা, খুব পেশিবহুল মানুষ এবং ১৮ বছরের কম বয়সীদের জন্য এই হিসাব খাটে না। ডায়াবেটিস, কিডনি, হার্ট বা অন্য রোগ থাকলে খাবার বদলানোর আগে ডাক্তারের সাথে কথা বলুন।<br>তৈরি করেছেন Md Tasin</small>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},text='';
+var D=[
+{m:18.5,n:'ওজন কম',c:'#3b8fd9',eat:['দিনে ৩ বেলা খাবারের সাথে ২-৩ বার পুষ্টিকর নাস্তা','ডিম, দুধ, দই, মাছ, মুরগি, ডাল','ভাত বা রুটি, আলু, কলা, বাদাম, খেজুর'],less:['খাবারের ঠিক আগে বেশি চা বা পানি','পেট ভরাতে চিপস বা কোমল পানীয়'],act:['হালকা শক্তির ব্যায়াম করুন','৭-৯ ঘণ্টা ঘুমান','কারণ ছাড়া ওজন কমলে বা না বাড়লে ডাক্তার দেখান']},
+{m:23,n:'স্বাভাবিক, সুস্বাস্থ্যের সীমায়',c:'#1f9d63',eat:['প্লেটের অর্ধেক শাকসবজি','মাছ, ডিম, ডাল বা মুরগি','পরিমাণমতো ভাত বা রুটি, আর দেশি ফল'],less:['অতিরিক্ত ভাজাপোড়া','চিনি ও কোমল পানীয়'],act:['সপ্তাহে অন্তত ১৫০ মিনিট হাঁটুন বা ব্যায়াম করুন','পর্যাপ্ত পানি ও ঘুম','মাঝে মাঝে ওজন মাপুন']},
+{m:27.5,n:'ওজন বেশি (মোটা হওয়ার শুরু)',c:'#e8a21a',eat:['প্রতি বেলায় বেশি করে সবজি ও সালাদ','ভাত আগের চেয়ে কিছুটা কম, সম্ভব হলে লাল চাল বা আটার রুটি','মাছ, ডাল, ডিম, টক দই','নাস্তায় ফল বা অল্প বাদাম'],less:['মিষ্টি, চিনি দেওয়া চা, কোমল পানীয়','সিঙ্গারা, পুরি, ফাস্টফুড','রাতে দেরিতে ভারী খাবার'],act:['দিনে ৩০-৪৫ মিনিট জোরে হাঁটুন','সপ্তাহে ২ দিন শক্তির ব্যায়াম','ধীরে ওজন কমান; না খেয়ে থাকবেন না','রক্তচাপ ও সুগার পরীক্ষা করান']},
+{m:999,n:'স্থূলতা, ঝুঁকি বেশি',c:'#d9482f',eat:['প্লেটের অর্ধেক সবজি, সাথে মাছ, ডাল বা মুরগি','অল্প পরিমাণে লাল চাল বা আটার রুটি','তৃষ্ণা পেলে সাদা পানি'],less:['চিনি, মিষ্টি, কোমল পানীয়, প্যাকেট জুস','ডুবো তেলে ভাজা ও ফাস্টফুড','অতিরিক্ত লবণ'],act:['ডাক্তার বা পুষ্টিবিদের পরামর্শ নিন','সুগার, রক্তচাপ ও কোলেস্টেরল পরীক্ষা করান','অল্প হাঁটা দিয়ে শুরু করে ধীরে বাড়ান']}];
+function list(id,a){$(id).innerHTML=a.map(function(x){return '<li>'+x+'</li>'}).join('')}
+$('unit').onchange=function(){var cm=this.value==='cm';$('cm').hidden=!cm;$('ftbox').hidden=cm};
+$('f').onsubmit=function(e){
+e.preventDefault();$('err').textContent='';$('out').hidden=true;
+var age=+$('age').value,kg=+$('kg').value,ft=+$('ft').value,inch=+$('in').value;
+var h=$('unit').value==='cm'?+$('cm').value/100:(ft*12+inch)*0.0254;
+var bad=!(age>0&&age<=120)?'সঠিক বয়স দিন।':age<18?'১৮ বছরের কম বয়সে বড়দের BMI সীমা খাটে না। একজন শিশু বিশেষজ্ঞ বা ডাক্তারকে দেখান, তিনি বয়স অনুযায়ী চার্ট দিয়ে বলবেন।':!(h>=1&&h<=2.5)?'সঠিক উচ্চতা দিন।':!(kg>=25&&kg<=300)?'সঠিক ওজন দিন (কেজিতে)।':'';
+if(bad){$('err').textContent=bad;return}
+var b=Math.round(kg/(h*h)*10)/10,d=D.filter(function(x){return b<x.m})[0];
+document.documentElement.style.setProperty('--c',d.c);
+$('num').textContent=b.toFixed(1);$('cat').textContent=d.n;
+$('pin').style.left=Math.max(0,Math.min(100,(b-15)/25*100))+'%';
+var lo=(18.5*h*h).toFixed(1),hi=(22.9*h*h).toFixed(1);
+$('range').textContent='আপনার উচ্চতায় স্বাভাবিক ওজন: '+lo+' থেকে '+hi+' কেজি';
+text='আমার BMI '+b.toFixed(1)+' ('+d.n+')';
+list('eat',d.eat);list('less',d.less);list('do',d.act);
+$('copy').textContent='ফলাফল কপি করুন';
+$('out').hidden=false;$('out').scrollIntoView({behavior:'smooth'})};
+$('copy').onclick=function(){var b=this;navigator.clipboard.writeText(text).then(function(){b.textContent='কপি হয়েছে'},function(){b.textContent=text})};
+</script>
+</body>
+</html>
