@@ -60,6 +60,7 @@ details>.card{border:0;padding:8px 0 0;margin:0}
 </div>
 <button id="inst" style="display:block;width:100%;margin:12px 0;padding:14px;border:0;border-radius:12px;background:#0f5b45;color:#fff;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer">📲 অ্যাপ ডাউনলোড করুন</button>
 <p id="insthelp" hidden style="text-align:center"></p>
+<button id="shr" style="display:block;width:100%;margin:12px 0;padding:14px;border:2px solid #b38a2e;border-radius:12px;background:transparent;color:inherit;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer">🔗 অ্যাপ শেয়ার করুন</button>
 <nav>
 <button data-tab="home">শিক্ষা</button><button data-tab="quran">সূরা</button><button data-tab="dua">দোয়া</button><button data-tab="durud">দরূদ</button><button data-tab="tasbih">তাসবিহ</button><button data-tab="harf">আরবি হরফ</button><button data-tab="saved">সেভ করা</button><button data-tab="play">টানা শুনুন</button>
 </nav>
@@ -256,6 +257,14 @@ addEventListener('appinstalled',function(){b.hidden=true;h.hidden=false;h.textCo
 b.onclick=function(){if(p){p.prompt();p=null;return}
 h.hidden=false;h.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'iPhone: Safari-তে খুলে Share বোতাম চাপুন, তারপর “Add to Home Screen”।':'Chrome-এ খুলে উপরের ⋮ মেনু থেকে “Install app” বা “Add to Home screen” চাপুন। আগে ইনস্টল করা থাকলে হোম স্ক্রিনে দেখুন।'};
 })();
+</script>
+<script>
+document.getElementById('shr').onclick=function(){
+var b=this,u='https://mdtasin-swe.github.io/islamic.html';
+function copy(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){b.textContent='✅ লিংক কপি হয়েছে'},show);else show()}
+function show(){b.textContent=u;b.style.userSelect='all'}
+if(navigator.share)navigator.share({title:'নূরানী নামাজ শিক্ষা',text:'নূরানী নামাজ শিক্ষা অ্যাপ। Chrome-এ খুলে ইনস্টল করুন:',url:u}).catch(function(e){if(e.name!=='AbortError')copy()});
+else copy()};
 </script>
 </body>
 </html>
