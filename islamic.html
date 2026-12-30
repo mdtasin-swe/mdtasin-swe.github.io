@@ -135,6 +135,12 @@ body.app.dash{line-height:1.45}
 .app.dash .grid{gap:8px;margin:10px 0}.app.dash .grid button{padding:9px 3px 8px;border-radius:15px;font-size:.76rem}
 .app.dash .grid i{height:32px;margin-bottom:3px;font-size:1.3rem}.app.dash .grid svg{width:32px;height:32px}
 </style>
+<style>
+.lbl{display:block;font-weight:700;margin:14px 2px 6px}
+.app select.pick{display:block;width:100%;padding:14px;border-radius:18px;font-size:1rem;background-color:var(--card)}
+.app button.wide.ok{background:#12afa0;color:#fff;border-color:#12afa0;text-align:center;font-weight:700;margin-top:22px}
+.app button.wide.no{text-align:center}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -337,7 +343,7 @@ $('#theme').onclick=()=>setT(document.documentElement.dataset.theme==='dark'?'li
 <script>
 (()=>{
 HISN[105]='اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا';
-const R=Math.PI/180,PL={'বরিশাল':[22.70,90.37],'ঢাকা':[23.81,90.41],'চট্টগ্রাম':[22.36,91.78],'খুলনা':[22.85,89.54],'রাজশাহী':[24.37,88.60],'সিলেট':[24.90,91.87],'রংপুর':[25.74,89.28],'ময়মনসিংহ':[24.75,90.41]};
+const R=Math.PI/180,PL={'ঢাকা':[23.81,90.41],'গাজীপুর':[24.00,90.42],'নারায়ণগঞ্জ':[23.62,90.50],'নরসিংদী':[23.92,90.72],'মুন্সীগঞ্জ':[23.54,90.53],'মানিকগঞ্জ':[23.86,90.00],'টাঙ্গাইল':[24.25,89.92],'কিশোরগঞ্জ':[24.44,90.78],'ফরিদপুর':[23.61,89.84],'রাজবাড়ী':[23.76,89.65],'গোপালগঞ্জ':[23.01,89.83],'মাদারীপুর':[23.17,90.19],'শরীয়তপুর':[23.24,90.43],'চট্টগ্রাম':[22.36,91.78],'কক্সবাজার':[21.44,92.01],'বান্দরবান':[22.20,92.22],'রাঙামাটি':[22.65,92.17],'খাগড়াছড়ি':[23.12,91.98],'ফেনী':[23.02,91.40],'নোয়াখালী':[22.87,91.10],'লক্ষ্মীপুর':[22.94,90.84],'চাঁদপুর':[23.23,90.67],'কুমিল্লা':[23.46,91.18],'ব্রাহ্মণবাড়িয়া':[23.96,91.11],'সিলেট':[24.90,91.87],'মৌলভীবাজার':[24.48,91.78],'হবিগঞ্জ':[24.37,91.42],'সুনামগঞ্জ':[25.07,91.40],'রাজশাহী':[24.37,88.60],'চাঁপাইনবাবগঞ্জ':[24.60,88.27],'নওগাঁ':[24.80,88.94],'নাটোর':[24.41,89.00],'পাবনা':[24.00,89.24],'সিরাজগঞ্জ':[24.45,89.70],'বগুড়া':[24.85,89.37],'জয়পুরহাট':[25.10,89.02],'রংপুর':[25.74,89.28],'দিনাজপুর':[25.63,88.64],'ঠাকুরগাঁও':[26.03,88.46],'পঞ্চগড়':[26.33,88.55],'নীলফামারী':[25.93,88.86],'লালমনিরহাট':[25.92,89.45],'কুড়িগ্রাম':[25.81,89.65],'গাইবান্ধা':[25.33,89.54],'খুলনা':[22.85,89.54],'বাগেরহাট':[22.66,89.79],'সাতক্ষীরা':[22.72,89.07],'যশোর':[23.17,89.21],'নড়াইল':[23.17,89.50],'মাগুরা':[23.49,89.42],'ঝিনাইদহ':[23.54,89.18],'চুয়াডাঙ্গা':[23.64,88.84],'মেহেরপুর':[23.76,88.63],'কুষ্টিয়া':[23.90,89.12],'বরিশাল':[22.70,90.37],'ভোলা':[22.69,90.65],'পটুয়াখালী':[22.36,90.33],'বরগুনা':[22.15,90.12],'পিরোজপুর':[22.58,89.97],'ঝালকাঠি':[22.64,90.20],'ময়মনসিংহ':[24.75,90.41],'জামালপুর':[24.92,89.94],'শেরপুর':[25.02,90.02],'নেত্রকোণা':[24.88,90.73]};
 let loc=load('loc',{n:'ঢাকা'}),lead=load('lead',15),asrF=load('asr',2),hadj=load('hadj',-1),bells=load('bells',{}),tick,ac,seen={};
 if(!PL[loc.n])loc={n:'ঢাকা'};loc.p=PL[loc.n];
 /* করাচি পদ্ধতি: ফজর ও ইশা ১৮° */
@@ -400,19 +406,24 @@ times(){head('নামাজের সময়সূচি, '+loc.n);add('smal
  const more=()=>{for(let k=0;k<5;k++,n++){const d=day(n),t=times(d),h=add('div','now',null,list);add('b','',gdate(d),h);add('div','',hij(d)+' • 🌅 '+tm(t.r)+' • 🌇 '+tm(t.s),h);
   rows(d).forEach(r=>{const c=pair(r[0],span(r[1],r[2]),list,'card row'+(r[3]?' bad':''));if(!r[3])c.append(bell(r[0]))})}};
  more();const o=new IntersectionObserver(e=>{if(!end.isConnected)o.disconnect();else if(e[0].isIntersecting){more();o.unobserve(end);o.observe(end)}},{rootMargin:'300px'});o.observe(end)},
-sehri(){head('সাহরি ও ইফতার, '+loc.n);const list=add('div');let n=0;const more=()=>{for(let k=0;k<30;k++,n++){const d=day(n),t=times(d),c=add('div','card',null,list);add('b','',gdate(d),c);pair('সাহরি শেষ',tm(t.h),c);pair('ইফতার',tm(t.s),c)}};more();main.append(btn('আরও ৩০ দিন',more))},
+sehri(){head('সাহরি ও ইফতার, '+loc.n);add('small','','সময় আনুমানিক, স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সূচির সাথে মিলিয়ে নিন।');const list=add('div');let n=0;const more=()=>{for(let k=0;k<30;k++,n++){const d=day(n),t=times(d),c=add('div','card',null,list);add('b','',gdate(d),c);pair('সাহরি শেষ',tm(t.h),c);pair('ইফতার',tm(t.s),c)}};more();main.append(btn('আরও ৩০ দিন',more))},
 qibla(){head('কিবলা কম্পাস');const[la,lo]=loc.p.map(v=>v*R),dl=39.8262*R-lo,k=21.4225*R,q=(Math.atan2(Math.sin(dl),Math.cos(la)*Math.tan(k)-Math.sin(la)*Math.cos(dl))/R+360)%360;
  add('p','card','কিবলা মানে নামাজে যেদিকে মুখ করতে হয়, অর্থাৎ কাবা শরীফের দিক।');add('p','center','উত্তর দিক থেকে ঘড়ির কাঁটার দিকে '+bn(q.toFixed(1))+'°');const a=add('div','needle','🕋');a.style.transform=`rotate(${q}deg)`;
  const h=e=>{if(!a.isConnected){removeEventListener(ev,h);return}const d=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(d!=null)a.style.transform=`rotate(${q-d}deg)`},ev='ondeviceorientationabsolute'in window?'deviceorientationabsolute':'deviceorientation';
  main.append(btn('কম্পাস চালু করুন',async()=>{await DeviceOrientationEvent.requestPermission?.();addEventListener(ev,h)}));add('small','','ফোন সমতল রাখুন, চুম্বক থেকে দূরে।')},
-place(){add('p','','আপনার বিভাগ বেছে নিন');Object.keys(PL).forEach(n=>main.append(btn((n===loc.n?'✓ ':'')+n,()=>{loc={n,p:PL[n]};save('loc',loc);location.hash='dash'})));[...main.querySelectorAll(':scope>button')].forEach(b=>b.classList.add('wide'))},
+place(){const DV={'ঢাকা':'ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মুন্সীগঞ্জ,মানিকগঞ্জ,টাঙ্গাইল,কিশোরগঞ্জ,ফরিদপুর,রাজবাড়ী,গোপালগঞ্জ,মাদারীপুর,শরীয়তপুর','চট্টগ্রাম':'চট্টগ্রাম,কক্সবাজার,বান্দরবান,রাঙামাটি,খাগড়াছড়ি,ফেনী,নোয়াখালী,লক্ষ্মীপুর,চাঁদপুর,কুমিল্লা,ব্রাহ্মণবাড়িয়া','সিলেট':'সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ','রাজশাহী':'রাজশাহী,চাঁপাইনবাবগঞ্জ,নওগাঁ,নাটোর,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট','রংপুর':'রংপুর,দিনাজপুর,ঠাকুরগাঁও,পঞ্চগড়,নীলফামারী,লালমনিরহাট,কুড়িগ্রাম,গাইবান্ধা','খুলনা':'খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,নড়াইল,মাগুরা,ঝিনাইদহ,চুয়াডাঙ্গা,মেহেরপুর,কুষ্টিয়া','বরিশাল':'বরিশাল,ভোলা,পটুয়াখালী,বরগুনা,পিরোজপুর,ঝালকাঠি','ময়মনসিংহ':'ময়মনসিংহ,জামালপুর,শেরপুর,নেত্রকোণা'};
+ const sel=t=>{add('label','lbl',t);const x=add('select','pick');x.setAttribute('aria-label',t);return x},dv=sel('বিভাগ নির্বাচন করুন'),ds=sel('জেলা নির্বাচন করুন');
+ Object.keys(DV).forEach(n=>dv.add(new Option(n,n)));
+ const fill=v=>{ds.textContent='';DV[dv.value].split(',').forEach(n=>ds.add(new Option(n,n)));if(v)ds.value=v};
+ dv.value=Object.keys(DV).find(k=>DV[k].split(',').includes(loc.n))||'ঢাকা';fill(loc.n);dv.onchange=()=>fill();
+ const ok=btn('সেভ করুন',()=>{loc={n:ds.value,p:PL[ds.value]};save('loc',loc);location.hash='dash'}),no=btn('বাদ দিন',()=>{location.hash='dash'});ok.className='wide ok';no.className='wide no';main.append(ok,no)},
 alarm(){add('p','card','অ্যাপ খোলা থাকলে অ্যালার্ম বাজবে।');const sl=add('label','card row');add('span','','কত আগে বাজবে',sl);const x=add('select','',null,sl);[0,5,10,15,20,30].forEach(v=>x.add(new Option(v+' মিনিট',v)));x.value=lead;x.onchange=()=>save('lead',lead=+x.value);
  rows(day(0)).filter(r=>['ফজর','যোহর','আসর','মাগরিব','ইশা'].includes(r[0])).forEach(r=>pair(r[0],tm(r[1]),main,'card row').append(bell(r[0])));
  main.append(btn('অ্যালার্ম শুনে দেখুন',()=>ring('পরীক্ষামূলক অ্যালার্ম')))},
 more(){add('p','card','উপরে অ্যাপ ডাউনলোড, শেয়ার, থিম আর লেখার আকার বদলাতে পারবেন।')},
 settings(){
  const sel=(label,opts,val,fn)=>{const l=add('label','card row');add('span','',label,l);const s=add('select','',null,l);opts.forEach(([v,x])=>s.add(new Option(x,v)));s.value=val;s.onchange=()=>fn(s.value)};
- sel('লোকেশন',Object.keys(PL).map(x=>[x,x]),loc.n,v=>{loc={n:v,p:PL[v]};save('loc',loc)});
+ {const b=btn('লোকেশন: '+loc.n,()=>{location.hash='place'});b.className='wide';main.append(b)}
  sel('অ্যালার্ম',[0,5,10,15,20,30].map(x=>[x,bn(x)+' মিনিট আগে']),lead,v=>save('lead',lead=+v));
  sel('থিম',[['light','লাইট'],['dark','ডার্ক']],document.documentElement.dataset.theme,setT);
  sel('মাজহাব (আসর)',[[2,'হানাফি'],[1,'শাফেয়ী ও অন্যান্য']],asrF,v=>save('asr',asrF=+v));
@@ -440,12 +451,12 @@ views.quran=()=>{const tabs=add('div','tabs'),body=add('div');
   q.oninput=()=>{const v=q.value.replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[-' ]|সূরা|পারা|পৃষ্ঠা/g,'');[...list.children].forEach(b=>b.hidden=!!v&&!(/^\d+$/.test(v)?b.dataset.n===v:b.dataset.q?.includes(v)))}};
  ['আল-কুরআন','বুকমার্কস','সর্বশেষ'].forEach((n,i)=>{const b=btn(n,()=>{qt=i;draw()});b.setAttribute('role','tab');tabs.append(b)});draw()};
 const mute=on=>'<svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4"/>'+(on?'':'<path d="M4 3l16 18"/>')+'</svg>';
-views.times=()=>{const list=add('div'),end=add('div','card','আরও দিন লোড হচ্ছে');let n=0;
+views.times=()=>{add('small','','সময় আনুমানিক, স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সূচির সাথে মিলিয়ে নিন।');const list=add('div'),end=add('div','card','আরও দিন লোড হচ্ছে');let n=0;
  const more=()=>{for(let k=0;k<4;k++,n++){const d=day(n),t=times(d),h=add('div','dh',null,list),l=add('div','',null,h),r=add('div','',null,h);if(!n)add('small','','আজ',l);add('b','',gdate(d).replace(/,? \d{4}$/,''),l);add('small','',hij(d),l);add('span','','🌅 '+tm(t.r),r);add('span','','🌇 '+tm(t.s),r);
   const x=rows(d),i=x.findIndex(v=>v[0]==='ইশা'),mg=x.find(v=>v[0]==='মাগরিব');x.pop();x.splice(i,0,['আওয়াবিন',mg[1],mg[2]]);
   [rows(day(n-1)).at(-1),...x].forEach(v=>{const c=pair(v[0],span(v[1],v[2]),list,'card row tr'+(v[3]?' bad':''));if(v[3])add('span','gap','',c);else{const b=bell(v[0]),paint=()=>b.innerHTML=mute(bells[v[0]]);b.addEventListener('click',paint);paint();c.append(b)}})}};
  more();const o=new IntersectionObserver(e=>{if(!end.isConnected)o.disconnect();else if(e[0].isIntersecting){more();o.unobserve(end);o.observe(end)}},{rootMargin:'300px'});o.observe(end)};
-const PG=['dash','next','times','sehri','qibla','settings','place','alarm','more'],TT={next:'পরবর্তী নামাজ',times:'নামাজের সময়সূচি',sehri:'সাহরি ও ইফতার',qibla:'কিবলা কম্পাস',settings:'সেটিংস',place:'লোকেশন',alarm:'অ্যালার্ম',more:'অন্যান্য',quran:'আল-কুরআন',dua:'দোয়া ও যিকির',durud:'দরূদ শরীফ',tasbih:'তাসবিহ',home:'নামাজ শিক্ষা',saved:'বুকমার্ক',harf:'আরবি হরফ',play:'টানা শুনুন'};
+const PG=['dash','next','times','sehri','qibla','settings','place','alarm','more'],TT={next:'পরবর্তী নামাজ',times:'নামাজের সময়সূচি',sehri:'সাহরি ও ইফতার',qibla:'কিবলা কম্পাস',settings:'সেটিংস',place:'জেলা নির্বাচন',alarm:'অ্যালার্ম',more:'অন্যান্য',quran:'আল-কুরআন',dua:'দোয়া ও যিকির',durud:'দরূদ শরীফ',tasbih:'তাসবিহ',home:'নামাজ শিক্ষা',saved:'বুকমার্ক',harf:'আরবি হরফ',play:'টানা শুনুন'};
 const or=route;route=()=>{clearInterval(tick);const h=location.hash.slice(1)||'dash',c=document.body.classList;c.add('app');c.toggle('dash',h==='dash');c.toggle('learn',['home','harf','play'].includes(h));c.toggle('more',h==='more');
  if(PG.includes(h)){stop();main.textContent='';views[h]();scrollTo(0,0)}else or();
  if(h!=='dash'){const back=/^s\d/.test(h)?'quran':/^n\d/.test(h)?'home':'dash',t=el('div','top2 back');t.append(btn('‹',go(back)),el('b','',TT[h]||(back==='quran'?'আল-কুরআন':'নামাজ শিক্ষা')));t.firstChild.setAttribute('aria-label','পেছনে যান');if(h==='times'){t.lastChild.append(el('small','',loc.n));const f=btn('',go('alarm'));f.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>';f.setAttribute('aria-label','অ্যালার্ম সেটিংস');const m=btn('30',go('sehri'));m.className='m30';m.setAttribute('aria-label','30 দিনের সাহরি ও ইফতার');t.append(f,m)}main.prepend(t)}};
