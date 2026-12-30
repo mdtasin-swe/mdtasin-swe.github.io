@@ -50,17 +50,46 @@ nav{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;position:s
 .size button small{color:inherit;font-weight:700}.hero .size button:disabled{opacity:.4}.size span{min-width:100px;color:#f8ecc4}
 details>.card{border:0;padding:8px 0 0;margin:0}
 </style>
+<style>
+.appbar{display:flex;gap:10px;margin:14px 0 6px}
+.appbar button{flex:1;min-width:0;padding:12px 6px;border-radius:999px;font:700 15px 'Hind Siliguri',sans-serif;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 4px 14px rgba(0,0,0,.22);transition:transform .15s}
+.appbar button:active{transform:scale(.96)}
+.appbar [hidden]{display:none}
+#inst{border:1px solid #f3d98b;background:linear-gradient(135deg,#f6dc8c,#c9992f);color:#173a2c}
+#shr{border:1px solid #e3bd5b;background:linear-gradient(135deg,#14503e,#0a3428);color:#f8e7b0}
+</style>
+<style>
+body{line-height:1.85;-webkit-font-smoothing:antialiased}
+.hero{position:relative;border-radius:26px;padding:16px 16px 18px;background:radial-gradient(circle at 50% -10%,#1d7a5c,#0c4d3a 45%,#062a20);box-shadow:0 12px 32px rgba(6,42,32,.28),inset 0 0 0 4px #062a20,inset 0 0 0 5px #e3bd5b66}
+.hero h1{font-size:1.85rem;line-height:1.5;margin-top:6px;background:linear-gradient(180deg,#fff0bd,#d9ad48);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero>p{opacity:.85;font-size:.92rem;letter-spacing:.3px}
+.appbar{justify-content:center;gap:8px;margin:12px 0 4px}
+.appbar button{flex:0 1 150px;padding:5px 8px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hero .appbar button{text-decoration:none}
+.hero #inst{color:#173a2c;background:linear-gradient(135deg,#f6dc8c,#c9992f);border:1px solid #f3d98b}
+.hero #shr{color:#f8e7b0;background:#ffffff12;border:1px solid #e3bd5b99}
+nav{gap:8px;padding:14px 0}
+nav button{border-radius:14px;box-shadow:0 2px 8px rgba(29,43,36,.07);transition:transform .15s,border-color .15s}
+nav button:active,.list button:active{transform:scale(.97)}
+nav [aria-pressed=true]{background:linear-gradient(135deg,var(--g),#0a3d2e);color:#fff;border-color:var(--gold)}
+[data-theme=dark] nav [aria-pressed=true]{background:#1f6b50}
+.card{border-radius:20px;padding:20px 18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(29,43,36,.07)}
+.list{gap:10px}.list button{border-radius:16px;box-shadow:0 3px 10px rgba(29,43,36,.06)}
+.num{border:1px solid var(--gold)}
+h2{display:flex;align-items:center;gap:10px}h2::before{content:"";flex:none;width:5px;height:1.2em;border-radius:9px;background:var(--gold)}
+.ar{line-height:2.5;padding:4px 0 8px;border-bottom:1px dashed var(--line)}
+.pr{margin-top:10px;line-height:1.9}
+</style>
 </head>
 <body>
 <div class="wrap">
 <div class="hero">
 <div class="top"><a href="index.html">← Portfolio</a><button id="theme">আলো / অন্ধকার</button></div>
+<div class="appbar"><button id="inst">📲 অ্যাপ ডাউনলোড</button><button id="shr">🔗 অ্যাপ শেয়ার</button></div>
+<p id="insthelp" hidden style="text-align:center;font-size:14px"></p>
 <h1>নূরানী নামাজ শিক্ষা</h1><p>কোরআন · দোয়া · দরূদ · তাসবিহ</p>
 <div class="size" role="group" aria-label="লেখার আকার"><button id="zm" aria-label="লেখা ছোট করুন">অ<small>−</small></button><span>লেখার আকার</span><button id="zp" aria-label="লেখা বড় করুন">অ<small>+</small></button></div>
 </div>
-<button id="inst" style="display:block;width:100%;margin:12px 0;padding:14px;border:0;border-radius:12px;background:#0f5b45;color:#fff;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer">📲 অ্যাপ ডাউনলোড করুন</button>
-<p id="insthelp" hidden style="text-align:center"></p>
-<button id="shr" style="display:block;width:100%;margin:12px 0;padding:14px;border:2px solid #b38a2e;border-radius:12px;background:transparent;color:inherit;font:700 17px 'Hind Siliguri',sans-serif;cursor:pointer">🔗 অ্যাপ শেয়ার করুন</button>
 <nav>
 <button data-tab="home">শিক্ষা</button><button data-tab="quran">সূরা</button><button data-tab="dua">দোয়া</button><button data-tab="durud">দরূদ</button><button data-tab="tasbih">তাসবিহ</button><button data-tab="harf">আরবি হরফ</button><button data-tab="saved">সেভ করা</button><button data-tab="play">টানা শুনুন</button>
 </nav>
