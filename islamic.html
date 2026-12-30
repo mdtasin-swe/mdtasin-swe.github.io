@@ -111,13 +111,40 @@ body.app{--bg:#eef2f7;--line:#e3e9f1;--g:#12a899;font-family:"Hind Siliguri",san
 .star{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--g);font-weight:700;font-size:.85rem;background:#12a89920;clip-path:polygon(50% 0,65% 15%,85% 15%,85% 35%,100% 50%,85% 65%,85% 85%,65% 85%,50% 100%,35% 85%,15% 85%,15% 65%,0 50%,15% 35%,15% 15%,35% 15%)}
 .credit{text-align:center;margin:28px 0 0;padding-top:16px;border-top:1px solid #d6a84a66;font-weight:700;letter-spacing:.5px;color:#a9761c}.credit span{display:block;font:400 1.6rem 'Amiri Quran',serif;color:var(--g);margin-bottom:6px}
 </style>
+<style>
+.getapp{margin:0 0 14px;padding:14px;border-radius:22px;color:#fdf6df;background:radial-gradient(circle at 50% -40%,#1d7a5c,#0c4d3a 55%,#062a20);border:1px solid #e3bd5b88;box-shadow:0 10px 24px #062a2038}
+body.app:not(.dash):not(.more) .getapp{display:none}
+.getapp .gh{display:flex;align-items:center;gap:12px}.getapp img{border-radius:13px;border:1px solid #e3bd5b99}
+.getapp .gh b{display:block;color:#f6dc8c;font-size:1.08rem;line-height:1.5}.getapp .gh span{display:block;font-size:.85rem;opacity:.9;line-height:1.5}
+.getapp .appbar{margin:12px 0 0;gap:10px}
+.getapp .appbar button{flex:1 1 140px;min-height:46px;font-size:15px;box-shadow:0 4px 12px #0004}
+#insthelp{margin-top:10px;padding:9px 12px;border-radius:12px;background:#ffffff18;font-size:14px;text-align:center}
+</style>
+<style>
+body.app.dash .wrap,body.app.more .wrap{padding-top:6px}
+.getapp{margin:0 0 8px;padding:7px 10px 9px;border-radius:16px;text-align:center}
+.getapp .gt{display:block;color:#f6dc8c;font-size:1rem;line-height:1.5}
+.getapp .appbar{margin:5px 0 0;gap:8px}
+.getapp .appbar button{flex:1 1 120px;min-height:34px;padding:3px 8px;font-size:13px;box-shadow:none}
+body.app.dash{line-height:1.45}
+.app.dash .top2{margin-bottom:6px}.app.dash .top2>button{min-height:40px;min-width:42px;padding:4px 10px}.app.dash .place{font-size:.95rem}
+.app.dash .date{font-size:.78rem;margin:2px}.app.dash .date b{font-size:.92rem}.app.dash .date svg{width:20px;height:20px}
+.app.dash .now,.app.dash .next,.app.dash .navy,.app.dash .forbid{margin:8px 0;border-radius:16px}
+.app.dash button.now{padding:8px 12px}.app.dash button.next{padding:7px 14px}.app.dash .navy{padding:8px 12px}
+.app.dash .now .row b,.app.dash .next b{font-size:.95rem}.app.dash .navy .row:last-child b,.app.dash .cd{font-size:1rem}.app.dash small{font-size:.76rem}
+.app.dash .grid{gap:8px;margin:10px 0}.app.dash .grid button{padding:9px 3px 8px;border-radius:15px;font-size:.76rem}
+.app.dash .grid i{height:32px;margin-bottom:3px;font-size:1.3rem}.app.dash .grid svg{width:32px;height:32px}
+</style>
 </head>
 <body>
 <div class="wrap">
+<section class="getapp" aria-label="অ্যাপ ডাউনলোড ও শেয়ার">
+<b class="gt">নূরানী নামাজ শিক্ষা</b>
+<div class="appbar"><button id="inst">📲 অ্যাপ ডাউনলোড</button><button id="shr">🔗 অ্যাপ শেয়ার</button></div>
+<p id="insthelp" role="status" hidden></p>
+</section>
 <div class="hero">
 <div class="top"><a href="index.html">← Portfolio</a><button id="theme">আলো / অন্ধকার</button></div>
-<div class="appbar"><button id="inst">📲 অ্যাপ ডাউনলোড</button><button id="shr">🔗 অ্যাপ শেয়ার</button></div>
-<p id="insthelp" hidden style="text-align:center;font-size:14px"></p>
 <h1>নূরানী নামাজ শিক্ষা</h1><p>কোরআন · দোয়া · দরূদ · তাসবিহ</p>
 <div class="size" role="group" aria-label="লেখার আকার"><button id="zm" aria-label="লেখা ছোট করুন">অ<small>−</small></button><span>লেখার আকার</span><button id="zp" aria-label="লেখা বড় করুন">অ<small>+</small></button></div>
 </div>
@@ -419,7 +446,7 @@ views.times=()=>{const list=add('div'),end=add('div','card','আরও দিন
   [rows(day(n-1)).at(-1),...x].forEach(v=>{const c=pair(v[0],span(v[1],v[2]),list,'card row tr'+(v[3]?' bad':''));if(v[3])add('span','gap','',c);else{const b=bell(v[0]),paint=()=>b.innerHTML=mute(bells[v[0]]);b.addEventListener('click',paint);paint();c.append(b)}})}};
  more();const o=new IntersectionObserver(e=>{if(!end.isConnected)o.disconnect();else if(e[0].isIntersecting){more();o.unobserve(end);o.observe(end)}},{rootMargin:'300px'});o.observe(end)};
 const PG=['dash','next','times','sehri','qibla','settings','place','alarm','more'],TT={next:'পরবর্তী নামাজ',times:'নামাজের সময়সূচি',sehri:'সাহরি ও ইফতার',qibla:'কিবলা কম্পাস',settings:'সেটিংস',place:'লোকেশন',alarm:'অ্যালার্ম',more:'অন্যান্য',quran:'আল-কুরআন',dua:'দোয়া ও যিকির',durud:'দরূদ শরীফ',tasbih:'তাসবিহ',home:'নামাজ শিক্ষা',saved:'বুকমার্ক',harf:'আরবি হরফ',play:'টানা শুনুন'};
-const or=route;route=()=>{clearInterval(tick);const h=location.hash.slice(1)||'dash',c=document.body.classList;c.add('app');c.toggle('learn',['home','harf','play'].includes(h));c.toggle('more',h==='more');
+const or=route;route=()=>{clearInterval(tick);const h=location.hash.slice(1)||'dash',c=document.body.classList;c.add('app');c.toggle('dash',h==='dash');c.toggle('learn',['home','harf','play'].includes(h));c.toggle('more',h==='more');
  if(PG.includes(h)){stop();main.textContent='';views[h]();scrollTo(0,0)}else or();
  if(h!=='dash'){const back=/^s\d/.test(h)?'quran':/^n\d/.test(h)?'home':'dash',t=el('div','top2 back');t.append(btn('‹',go(back)),el('b','',TT[h]||(back==='quran'?'আল-কুরআন':'নামাজ শিক্ষা')));t.firstChild.setAttribute('aria-label','পেছনে যান');if(h==='times'){t.lastChild.append(el('small','',loc.n));const f=btn('',go('alarm'));f.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>';f.setAttribute('aria-label','অ্যালার্ম সেটিংস');const m=btn('30',go('sehri'));m.className='m30';m.setAttribute('aria-label','30 দিনের সাহরি ও ইফতার');t.append(f,m)}main.prepend(t)}};
 onhashchange=route;
