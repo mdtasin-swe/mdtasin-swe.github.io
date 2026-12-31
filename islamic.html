@@ -141,6 +141,10 @@ body.app.dash{line-height:1.45}
 .app button.wide.ok{background:#12afa0;color:#fff;border-color:#12afa0;text-align:center;font-weight:700;margin-top:22px}
 .app button.wide.no{text-align:center}
 </style>
+<style>
+.al .row{display:flex;justify-content:space-between;align-items:center;gap:8px}.al .row button{min-height:40px;padding:4px 14px}
+.al select.pick{margin:8px 0 4px;padding:10px}.al b{display:block}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -372,8 +376,20 @@ const IC={pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 2
 function icon(k,text,h){const b=btn('',go(h));b.innerHTML='<svg viewBox="0 0 24 24">'+IC[k]+'</svg>';if(text)b.append(' '+text);b.setAttribute('aria-label',text||(k==='bell'?'অ্যালার্ম':'সেটিংস'));return b}
 function ring(msg){if($('.ring'))return;const o=add('div','ring',null,document.body);add('i','','⏰',o);add('h2','',msg,o);let n=0;const play=()=>{beep();navigator.vibrate?.([400,200,400]);if(++n>30)end()},t=setInterval(play,2000),end=()=>{clearInterval(t);navigator.vibrate?.(0);o.remove()};o.append(btn('অ্যালার্ম বন্ধ করুন',end));play()}
 function beep(){try{ac=ac||new AudioContext();[0,.5,1].forEach(w=>{const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start(ac.currentTime+w);o.stop(ac.currentTime+w+.3)})}catch(e){}}
-const msg0=n=>n+(lead?' '+lead+' মিনিট পরে':' শুরু হয়েছে');
-setInterval(()=>{const now=Date.now();rows(day(0)).forEach(([n,s])=>{const k=n+s,w=s-lead*6e4;if(bells[n]&&!seen[k]&&now>=w&&now<Math.max(+s,w+6e4)){seen[k]=1;ring(msg0(n));const msg=n+' '+(lead?bn(lead)+' মিনিট পরে':'শুরু হয়েছে');if(window.Notification&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(r=>r.showNotification(msg)).catch(()=>{})}})},15000);
+/* অ্যালার্ম: off = ওয়াক্ত শুরুর কত মিনিট আগে(-) বা পরে(+) */
+const FIVE=['ফজর','যোহর','আসর','মাগরিব','ইশা'],APP=!!window.Android;
+let off=load('off',{}),shr_=load('sehriAl',0),endal=load('endal',{});
+if(load('bells',null)===null){FIVE.forEach(n=>bells[n]=true);save('bells',bells)}
+const when=n=>off[n]||0,label=m=>m?bn(Math.abs(m))+' মিনিট '+(m<0?'আগে':'পরে'):'ওয়াক্ত শুরুতে';
+function plan(days,grace=0){const now=Date.now()-grace,list=[];
+ for(let d=-1;d<days;d++){rows(day(d)).forEach(([n,s,e])=>{if(FIVE.includes(n)&&bells[n]&&endal[n]){const b=+e-endal[n]*6e4;if(b>now)list.push([b,n+' এর ওয়াক্ত শেষ হতে '+bn(endal[n])+' মিনিট বাকি',n])}const at=+s+when(n)*6e4;if(FIVE.includes(n)&&bells[n]&&at>now)list.push([at,when(n)<0?n+' '+label(when(n)).replace(' আগে',' পরে'):n+' নামাজের সময় হয়েছে',n])});
+  if(shr_){const at=+times(day(d)).h-shr_*6e4;if(at>now)list.push([at,'সাহরি শেষ হতে '+bn(shr_)+' মিনিট বাকি','সাহরি'])}}
+ return list.sort((a,b)=>a[0]-b[0])}
+setInterval(()=>{if(APP)return;const now=Date.now();plan(1,6e4).forEach(([at,msg])=>{const k=at+msg;if(!seen[k]&&now>=at){seen[k]=1;ring(msg)}})},15000);
+let last='';
+function sync(){if(!APP)return;const l=plan(35);if(l.length)l.push([+day(33),'অ্যালার্ম চালু রাখতে অ্যাপটি একবার খুলুন']);
+ const key=JSON.stringify([l.length&&l[l.length-2],bells,off,shr_,endal,loc.n,asrF]);if(key!==last){last=key;Android.schedule(JSON.stringify(l))}}
+if(APP){setTimeout(sync,500);setInterval(sync,3000);navigator.share=()=>{Android.share('নূরানী নামাজ শিক্ষা https://mdtasin-swe.github.io/islamic.html');return Promise.resolve()};document.getElementById('inst').style.display='none'}
 /* প্রথম স্পর্শে শব্দ চালু, অ্যালার্ম থাকলে স্ক্রিন জাগিয়ে রাখা */
 let wl;const awake=()=>{if(Object.values(bells).some(Boolean)&&(!wl||wl.released))navigator.wakeLock?.request('screen').then(l=>wl=l).catch(()=>{})};
 addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}awake()});
@@ -401,7 +417,7 @@ dash(){
 },
 next(){head('পরবর্তী নামাজ');const now=new Date(),x=[...rows(day(-1)),...rows(day(0)),...rows(day(1))].filter(x=>!x[3]&&x[1]>now).slice(0,4);x.forEach(r=>pair(r[0],span(r[1],r[2]),main,'card row'));views.tomorrow()},
 tomorrow(){const t=times(day(1)),s=add('div','navy');add('b','','আগামীকাল',s);pair('সাহরি শেষ',tm(t.h),s);pair('ইফতার',tm(t.s),s)},
-times(){head('নামাজের সময়সূচি, '+loc.n);add('small','','অ্যালার্ম '+bn(lead)+' মিনিট আগে বাজবে, অ্যাপ খোলা থাকলে।');
+times(){head('নামাজের সময়সূচি, '+loc.n);
  const list=add('div'),end=add('div','card','আরও দিন লোড হচ্ছে');let n=0;
  const more=()=>{for(let k=0;k<5;k++,n++){const d=day(n),t=times(d),h=add('div','now',null,list);add('b','',gdate(d),h);add('div','',hij(d)+' • 🌅 '+tm(t.r)+' • 🌇 '+tm(t.s),h);
   rows(d).forEach(r=>{const c=pair(r[0],span(r[1],r[2]),list,'card row'+(r[3]?' bad':''));if(!r[3])c.append(bell(r[0]))})}};
@@ -417,14 +433,36 @@ place(){const DV={'ঢাকা':'ঢাকা,গাজীপুর,নার�
  const fill=v=>{ds.textContent='';DV[dv.value].split(',').forEach(n=>ds.add(new Option(n,n)));if(v)ds.value=v};
  dv.value=Object.keys(DV).find(k=>DV[k].split(',').includes(loc.n))||'ঢাকা';fill(loc.n);dv.onchange=()=>fill();
  const ok=btn('সেভ করুন',()=>{loc={n:ds.value,p:PL[ds.value]};save('loc',loc);location.hash='dash'}),no=btn('বাদ দিন',()=>{location.hash='dash'});ok.className='wide ok';no.className='wide no';main.append(ok,no)},
-alarm(){add('p','card','অ্যাপ খোলা থাকলে অ্যালার্ম বাজবে।');const sl=add('label','card row');add('span','','কত আগে বাজবে',sl);const x=add('select','',null,sl);[0,5,10,15,20,30].forEach(v=>x.add(new Option(v+' মিনিট',v)));x.value=lead;x.onchange=()=>save('lead',lead=+x.value);
- rows(day(0)).filter(r=>['ফজর','যোহর','আসর','মাগরিব','ইশা'].includes(r[0])).forEach(r=>pair(r[0],tm(r[1]),main,'card row').append(bell(r[0])));
- main.append(btn('অ্যালার্ম শুনে দেখুন',()=>ring('পরীক্ষামূলক অ্যালার্ম')))},
+alarm(){
+ if(!APP){add('p','card','অ্যাপ বন্ধ থাকলেও অ্যালার্ম পেতে Android অ্যাপটি ডাউনলোড করুন।');const d=btn('📲 অ্যাপ ডাউনলোড',()=>document.getElementById('inst').click());d.className='wide ok';main.append(d)}
+ else if(!Android.allowed()){const w=btn('⚠️ নোটিফিকেশন বন্ধ আছে, চালু করতে চাপুন',()=>Android.settings());w.className='wide';main.append(w)}
+ const nx=plan(3)[0],box=add('div','card');add('small','',"পরের অ্যালার্ম",box);
+ add('h2','',nx?nx[2]+', '+(new Date(nx[0]).toDateString()===day(0).toDateString()?'আজ ':'পরে ')+tm(new Date(nx[0])):'কোনো অ্যালার্ম চালু নেই',box);
+ const redraw=()=>{sync();const y=scrollY;route();scrollTo(0,y)};
+ const all=FIVE.every(n=>bells[n]),m=btn(all?'🔔 পাঁচ ওয়াক্ত অটোমেটিক: চালু':'🔕 পাঁচ ওয়াক্ত অটোমেটিক: বন্ধ',()=>{FIVE.forEach(n=>bells[n]=!all);save('bells',bells);redraw()});m.className=all?'wide ok':'wide';main.append(m);
+ const opt=(sel,list,val,fn)=>{list.forEach(([v,t])=>sel.add(new Option(t,v)));sel.value=val;sel.onchange=()=>{fn(+sel.value);redraw()}};
+ rows(day(0)).filter(r=>FIVE.includes(r[0])).forEach(([n,t])=>{const c=add('div','card al');const top=add('div','row',null,c);add('b','',n+'  '+tm(t),top);
+  const b=btn(bells[n]?'🔔 চালু':'🔕 বন্ধ',()=>{bells[n]=!bells[n];save('bells',bells);redraw()});b.setAttribute('aria-pressed',!!bells[n]);top.append(b);
+  if(bells[n]){const x=add('select','pick',null,c);x.setAttribute('aria-label',n+' অ্যালার্মের সময়');opt(x,[-30,-20,-15,-10,-5,0,5,10,15,20,30,45].map(v=>[v,label(v)]),when(n),v=>{off[n]=v;save('off',off)});
+   add('small','','বাজবে: '+tm(plus(t,when(n))),c);
+   add('b','','ওয়াক্ত শেষ হওয়ার আগে',c);const y=add('select','pick',null,c);y.setAttribute('aria-label',n+' শেষের আগে অ্যালার্ম');opt(y,[0,15,20,30].map(v=>[v,v?bn(v)+' মিনিট আগে':'বন্ধ']),endal[n]||0,v=>{endal[n]=v;save('endal',endal)});
+   if(endal[n])add('small','','বাজবে: '+tm(plus(rows(day(0)).find(r=>r[0]===n)[2],-endal[n])),c);
+   if(n==='আসর')add('small','',' (সূর্যাস্তের আগের শেষ সময় মাকরুহ, তাই আগেই পড়ে নিন)',c)}});
+ const sc=add('div','card al');add('b','','সাহরির অ্যালার্ম',sc);const sx=add('select','pick',null,sc);sx.setAttribute('aria-label','সাহরির অ্যালার্ম');opt(sx,[0,30,45,60,90].map(v=>[v,v?'সাহরি শেষের '+bn(v)+' মিনিট আগে':'বন্ধ']),shr_,v=>save('sehriAl',shr_=v));
+ if(APP){const wide=(t,f)=>{const b=btn(t,f);b.className='wide';main.append(b);return b};
+  if(!Android.fullScreen())wide('⚠️ পুরো স্ক্রিন অ্যালার্মের অনুমতি দিন',()=>Android.fullScreenSettings());
+  const mc=add('div','card al');add('b','','অ্যালার্মের ধরন',mc);const mx=add('select','pick',null,mc);[['full','পুরো স্ক্রিন অ্যালার্ম (বাজতে থাকবে)'],['ting','শুধু ছোট “টং” নোটিফিকেশন']].forEach(([v,t])=>mx.add(new Option(t,v)));mx.value=load('mode','full');mx.onchange=()=>{save('mode',mx.value);Android.mode(mx.value)};
+  const vc=add('div','card al');add('b','','ওয়াক্তের অ্যালার্মের শব্দ',vc);const vx=add('select','pick',null,vc);[['azan','🕌 আযান'],['tone','🎵 ফোনের অ্যালার্ম সুর']].forEach(([v,t])=>vx.add(new Option(t,v)));vx.value=load('sound','azan');vx.onchange=()=>{save('sound',vx.value);Android.sound(vx.value)};
+  wide('🎵 ফোনের অ্যালার্ম সুর বেছে নিন',()=>Android.tone());
+  const dc=add('div','card al');add('b','','ফোনের সুর কতক্ষণ বাজবে',dc);const dx=add('select','pick',null,dc);opt(dx,[1,2,5,10].map(v=>[v,bn(v)+' মিনিট']),load('dur',2),v=>{save('dur',v);Android.duration(v)});
+  const t=wide('১ মিনিট পরে পরীক্ষা অ্যালার্ম',()=>{Android.test();t.textContent='অ্যাপ বন্ধ করে ১ মিনিট অপেক্ষা করুন'});
+  wide('অ্যালার্ম না বাজলে: ফোনের সেটিং খুলুন',()=>Android.settings());
+  add('small','','আযান: Adam-synagda (CC0)। ফজরের আযান: Islamic Center Malmö (CC BY 3.0, মনো MP3-তে রূপান্তরিত)। উৎস: Wikimedia Commons')}},
 more(){add('p','card','উপরে অ্যাপ ডাউনলোড, শেয়ার, থিম আর লেখার আকার বদলাতে পারবেন।')},
 settings(){
  const sel=(label,opts,val,fn)=>{const l=add('label','card row');add('span','',label,l);const s=add('select','',null,l);opts.forEach(([v,x])=>s.add(new Option(x,v)));s.value=val;s.onchange=()=>fn(s.value)};
  {const b=btn('লোকেশন: '+loc.n,()=>{location.hash='place'});b.className='wide';main.append(b)}
- sel('অ্যালার্ম',[0,5,10,15,20,30].map(x=>[x,bn(x)+' মিনিট আগে']),lead,v=>save('lead',lead=+v));
+ {const b=btn('অ্যালার্ম সেটিংস',()=>{location.hash='alarm'});b.className='wide';main.append(b)}
  sel('থিম',[['light','লাইট'],['dark','ডার্ক']],document.documentElement.dataset.theme,setT);
  sel('মাজহাব (আসর)',[[2,'হানাফি'],[1,'শাফেয়ী ও অন্যান্য']],asrF,v=>save('asr',asrF=+v));
  sel('হিজরি তারিখ সমন্বয়',[-2,-1,0,1,2].map(x=>[x,bn(x)]),hadj,v=>save('hadj',hadj=+v));
@@ -468,15 +506,13 @@ route();en(document.body);
 })();
 </script>
 <script>
-(function(){var b=document.getElementById('inst'),h=document.getElementById('insthelp'),p=null;
+(function(){var b=document.getElementById('inst'),h=document.getElementById('insthelp');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('namaz-sw.js',{scope:'islamic.html'});
-/* Android-এ সরাসরি APK ডাউনলোড */
-if(/Android/i.test(navigator.userAgent)){b.onclick=null;b.addEventListener('click',function(){var l=document.createElement('a');l.href='nurani-namaz.apk';l.download='nurani-namaz.apk';document.body.appendChild(l);l.click();l.remove();h.hidden=false;h.textContent='ডাউনলোড শুরু হয়েছে। শেষ হলে ফাইলটি খুলে Install চাপুন।'});return}
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){b.hidden=true;return}
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e});
-addEventListener('appinstalled',function(){b.hidden=true;h.hidden=false;h.textContent='অ্যাপ ইনস্টল হচ্ছে, হোম স্ক্রিনে দেখুন।'});
-b.onclick=function(){if(p){p.prompt();p=null;return}
-h.hidden=false;h.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'iPhone: Safari-তে খুলে Share বোতাম চাপুন, তারপর “Add to Home Screen”।':'Chrome-এ খুলে উপরের ⋮ মেনু থেকে “Install app” বা “Add to Home screen” চাপুন। আগে ইনস্টল করা থাকলে হোম স্ক্রিনে দেখুন।'};
+if(!window.Android&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone)){h.hidden=false;h.textContent='নতুন Android অ্যাপ এসেছে। অ্যাপ বন্ধ থাকলেও অ্যালার্ম পেতে ডাউনলোড করুন।'}
+b.onclick=function(){h.hidden=false;
+ if(/iphone|ipad|ipod/i.test(navigator.userAgent)){h.textContent='অ্যাপটি শুধু Android ফোনের জন্য।';return}
+ var l=document.createElement('a');l.href='nurani-namaz.apk';l.download='nurani-namaz.apk';document.body.appendChild(l);l.click();l.remove();
+ h.textContent=/Android/i.test(navigator.userAgent)?'ডাউনলোড শুরু হয়েছে। শেষ হলে ফাইলটি খুলে Install চাপুন।':'ডাউনলোড শুরু হয়েছে। ফাইলটি Android ফোনে নিয়ে Install করুন।';};
 })();
 </script>
 <script>
