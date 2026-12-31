@@ -470,6 +470,8 @@ route();en(document.body);
 <script>
 (function(){var b=document.getElementById('inst'),h=document.getElementById('insthelp'),p=null;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('namaz-sw.js',{scope:'islamic.html'});
+/* Android-এ সরাসরি APK ডাউনলোড */
+if(/Android/i.test(navigator.userAgent)){b.onclick=null;b.addEventListener('click',function(){var l=document.createElement('a');l.href='nurani-namaz.apk';l.download='nurani-namaz.apk';document.body.appendChild(l);l.click();l.remove();h.hidden=false;h.textContent='ডাউনলোড শুরু হয়েছে। শেষ হলে ফাইলটি খুলে Install চাপুন।'});return}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){b.hidden=true;return}
 addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e});
 addEventListener('appinstalled',function(){b.hidden=true;h.hidden=false;h.textContent='অ্যাপ ইনস্টল হচ্ছে, হোম স্ক্রিনে দেখুন।'});
